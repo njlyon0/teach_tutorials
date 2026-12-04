@@ -11,9 +11,9 @@
 
 # Quarto stuff
 /.quarto/
+docs/
 **/*.quarto_ipynb
 
-# Folders to ignore
-docs/
+# Folders
 data/
 graphs/
