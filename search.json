@@ -20,645 +20,292 @@
     ]
   },
   {
-    "objectID": "content/version-control.html",
-    "href": "content/version-control.html",
-    "title": "Version Control Tutorials",
+    "objectID": "index.html#acronym-bank",
+    "href": "index.html#acronym-bank",
+    "title": "Tutorial Home",
+    "section": "Acronym Bank",
+    "text": "Acronym Bank\nIt is sometimes useful to use acronyms and–for the sake of brevity–exclude their definitions. See below for an ‘acronym bank’ where I’ll try to centralize those definitions.\n\nIDE = Integrated Development Environment\nPAT = Personal Access Token\nCLI = Command Line Interface",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "content/statistics.html",
+    "href": "content/statistics.html",
+    "title": "Statistics Tutorials",
     "section": "",
-    "text": "The below tutorials are all focused on version control (especially Git and GitHub). See sub-headings for more specifics! Acronyms used in this page include:",
+    "text": "The below tutorials are all focused on statistics. See sub-headings for more specifics!",
     "crumbs": [
       "Data Science",
-      "Version Control"
+      "Statistics"
     ]
   },
   {
-    "objectID": "content/version-control.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636f64652d6272616e6368203e7d7d-git-command-line-snippets",
-    "href": "content/version-control.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636f64652d6272616e6368203e7d7d-git-command-line-snippets",
-    "title": "Version Control Tutorials",
-    "section": " Git Command Line Snippets",
-    "text": "Git Command Line Snippets\nThere are a few Git operations I need infrequently enough that I haven’t committed them to memory but would like an easy place to quickly reference as needed. Each tab below separates Git commands useful in different circumstances. Note that the tab order–and content within each tab–is ordered based on how often I need to refer to these snippets so I hope that doesn’t diminish their usefulness to you.\n\nRemote RepositoryBranchesLocal RepositoryServer\n\n\n\nFailed Push/Sync Due to Too Much Data\nIf you commit too much data on your local repository, your push/sync to GitHub will fail. You can force your machine to allow a larger amount of data in a single push/sync if need be. Ideally, you’d avoid committing too much data at once but this solve works if you forget.\nAllow a single push/sync to include more/larger files  git config http.postBuffer 524288000\n\n\nChanged Remote Name\nIf you change your GitHub repository’s name after cloning it, you may get a warning in your IDE that your ‘remote has moved to a new location’. Many IDEs are savvy enough for this not to cause a real error but it’s good practice to tweak things so that the only warnings you get are the ones to which you want to pay attention.\nUpdate existing local repository with new remote URL:  git remote set-url origin {new URL}\n\n\n\n\nBranch Housekeeping\nOnce you are done working in a branch (i.e., have merged it with ‘main’), there are a few good houskeeping steps to follow:\n\nIn your IDE, switch back to ‘main’ and pull/sync\nDelete the branch in your remote repository\nDelete the branch in your local repository\n\ngit branch -d {branch name}\n\nUpdate your local repository’s list of the branches it thinks are in your remote repository\n\ngit remote update origin --prune\n\n\n\n\n\n\nCheck Current Settings\nIt can be helpful to see what your current Git settings are. Fortunately, there’s an easy way to check your global Git settings on your machine.\nList Git information on your computer  git config --global --list\n\n\n\n\nCredential Caching\nOn some remote servers (e.g., those used by NCEAS), you must specify how long you want your credentials to be “cached” (i.e., remembered). It is a pain if you forget to cache your credentials as–in the worst case–it may mean that you’d need to make a new PAT if your old one is not cached and you didn’t save it elsewhere.\nCache your credentials for 10 million seconds  git config --global credential.helper 'cache --timeout=10000000'",
+    "objectID": "content/statistics.html#multivariate-statistics",
+    "href": "content/statistics.html#multivariate-statistics",
+    "title": "Statistics Tutorials",
+    "section": "Multivariate Statistics",
+    "text": "Multivariate Statistics\nThis slide deck includes:\n\nBrief introduction to multivariate statistics\nExplanation of resampling/permutation methods\nMultivariate data visualization explanation with some non-ordination examples\nCode demonstration for PCA, PCoA, and NMS in  R\n\nMultivariate Statistics Slides –  Full Screen",
     "crumbs": [
       "Data Science",
-      "Version Control"
+      "Statistics"
     ]
   },
   {
-    "objectID": "content/version-control.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636c6f636b2d726f746174652d6c656674203e7d7d-conventional-commits",
-    "href": "content/version-control.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636c6f636b2d726f746174652d6c656674203e7d7d-conventional-commits",
-    "title": "Version Control Tutorials",
-    "section": " Conventional Commits",
-    "text": "Conventional Commits\nI use Git to preserve the history of files in the vast majority of my projects but I am largely self-taught and thus feel like I periodically stumble onto fabulous features I didn’t know existed. For example, I was introduced to Conventional Commits which is a system for making more informative commit messages in version control systems.\nI’ve long appreciated that “update” is not an ideal commit message but it can be hard to know which files should be staged into a commit or how much rambling information is useful in the long term. I’ve really enjoyed using this system to formalize both the frequency of my commits and the content of the associated messages.\n\nExplanation\nA conventional commit is one that uses one of the allowed “types” followed by a colon and then a short description of the specific content of that commit. As an example, your commit might look like: docs: improve readme. Making sure a commit fits only a single ‘type’ (and that all of the changes for a particular ‘type’ are in the same commit) has been a really useful scaffold for me. If it’s a breaking change you put a ! after the ‘type’ but before the : (e.g., feat!: remove tip page from site).\nI’m doing my best to be consistent in using this system going forward but this  GitHub repository is one good example of my approach to this method.\n\n\nAvailable ‘Types’\nFor reference, here’s the full list of official ‘types’ (and one bonus that I use sometimes). Note that I added fun symbols for each type that are not official.\n\n\n\n\n\n\n\n\nType\nSymbol\nDescription\n\n\n\n\nbuild\n\nChanges to build system or external dependencies (e.g., Quarto extensions, etc.)\n\n\nchore\n\nChanges made as a byproduct of a ‘real’ action (e.g., re-rendering a Quarto website to fix a deployment issue). This is one of my un-official additions!\n\n\nci\n\nChanges to continuous integration (“CI”) operations (e.g., GitHub Actions, etc.)\n\n\ndev\n\nExperimental changes that you may want to revisit in the future. This is one of my un-official additions!\n\n\ndocs\n\nChanges to documentation\n\n\nfeat\n\nChanges that introduce a new feature\n\n\nfix\n\nChanges that fix a bug\n\n\nperf\n\nChanges that affect (improve) performance\n\n\nrefactor\n\nChanges that neither fix a bug nor add a feature. Used when the output of the code is unchanged but the way in which that output is reached has changed\n\n\nstyle\n\nChanges that do not affect the meaning of the code (e.g., white space, formatting, etc.)\n\n\ntest\n\nChanges that create or modify tests",
+    "objectID": "content/statistics.html#random-forest",
+    "href": "content/statistics.html#random-forest",
+    "title": "Statistics Tutorials",
+    "section": "Random Forest",
+    "text": "Random Forest\nThis slide deck includes:\n\nCode demo for performing random forest in  R\n\nRandom Forest Slides –  Full Screen",
     "crumbs": [
       "Data Science",
-      "Version Control"
+      "Statistics"
     ]
   },
   {
-    "objectID": "content/sql.html",
-    "href": "content/sql.html",
-    "title": "Structured Query Language Tutorials",
-    "section": "",
-    "text": "The below tutorials are all focused on SQL. See sub-headings for more specifics! Acronyms used in this page include:",
-    "crumbs": [
-      "Data Science",
-      "SQL"
-    ]
-  },
-  {
-    "objectID": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120626f6f6b2d626f6f6b6d61726b203e7d7d-sql-term-glossary",
-    "href": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120626f6f6b2d626f6f6b6d61726b203e7d7d-sql-term-glossary",
-    "title": "Structured Query Language Tutorials",
-    "section": " SQL Term Glossary",
-    "text": "SQL Term Glossary\nI don’t do much SQL in my day-to-day (at time of writing anyway) so having a term glossary will prove useful in brushing up periodically. Note that SQL is mostly not case sensitive but I find it easier to keep all SQL verbs fully capitalized for some visual distinction between functions versus data objects/variables.\n\nCore Terms\nI’m dividing the core terms based on a general category for their purpose.\n\nQuery Existing TablesCreate a New TableAlter an Existing TableDelete a Table\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\n;\n{other fxns};\nA semicolon indicates the end of a clause/set of clauses in SQL. Including it is necessary to indicate that a query should be executed\n\n\nSELECT\nSELECT {column name(s)}\nPick only some columns from a given data table. Comparable to the function of the same name from the dplyr package in  R\n\n\nFROM\nFROM {table name}\nSpecify on which table the query should be operating. This is comparable to a data argument in  R or parameter in  Python\n\n\nWHERE\nWHERE {conditions}\nImpose conditions to restrict which rows of the table should be returned. Uses a number of conditional verbs\n\n\nORDER BY\nORDER BY {column}\nSort the rows of the returned table by the specified column\n\n\nOFFSET\nOFFSET {number of rows}\nReturn only the specified number of rows\n\n\nGROUP BY\nGROUP BY {column}\nPerform subsequent operations within unique levels of the specified column. Comparable to the function of the same name from the dplyr package in  R\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nCREATE TABLE\nCREATE TABLE {new table} ({column} {DataType} {TableConstraint} DEFAULT {default value}, ...)\nMake a new table by naming each column, deciding on its data type, giving it a constraint (optional), and setting the default value (optional)\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nALTER TABLE\nALTER TABLE {table}\nSimilar syntax to CREATE TABLE, same facets that were optional for that term are still optional here\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nDROP TABLE\nDROP TABLE {table}\nLike CREATE TABLE, can be used with or without a IF EXISTS clause. If you have tables that are dependent upon other tables (e.g., because of FOREIGN KEY), then you must remove that dependency before you can drop the table\n\n\n\n\n\n\n\n\nSubordinates to Core Terms\nTo my knowledge, the following SQL verbs can only be used in combination with one of the ‘core’ verbs included in the table above. Where possible, I’ve separated the subordinate terms into separate tabs depending on to which core term they are subordinate.\n\nSELECT SubordinatesWHERE SubordinatesFROM SubordinatesOther Subordinates\n\n\n\nAliasing with SELECT\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nAS\nSELECT {column} AS {alias}\nCreate an alias of the specified column. Aliases can be used to increase clarity of column names. Subsequent code can then use the alias instead of the original/actual column name. This also works for FROM\n\n\n\n\n\n\nSummarizing with SELECT\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nDISTINCT\nSELECT DISTINCT {column name}\nKeep only rows with unique values in the specified column. Comparable to the function of the same name from the dplyr package in  R\n\n\nCOUNT\nSELECT COUNT({column}) AS {new column}\nCounts the number of each unique entity in the specified column\n\n\nMIN/MAX/AVG/SUM\nSELECT AVG({column}) AS {new column}\nComputes the minimum/maximum/mean/sum (respectively) of the specified column\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\n=/!=\nWHERE {column} != \"{character}\"\nConditional operator for numbers and characters. Note that character conditions are case-sensitive and must be in quotes! Operators mean:, ‘equal to’ and ‘not equal to’ respectively\n\n\n&lt;/&gt;/&lt;=/&gt;=\nWHERE {column} &gt;= {#}\nConditional operators for numbers only. Operators mean:, ‘less than’, ‘greater than’, ‘less than or equal to’, and ‘greater than or equal to’ respectively\n\n\nAND\nWHERE {condition} AND {condition}\nKeep rows where both/all conditions are met. Comparable to  R’s &\n\n\nOR\nWHERE {condition} OR {condition}\nKeep rows where either/at least one condition is met. Comparable to  R’s |\n\n\nBETWEEN / NOT BETWEEN\nWHERE {column} BETWEEN {#} AND {#}\nKeep rows where the value is/is not between the specified numbers\n\n\nIN / NOT IN\nWHERE {column} IN ({#}, {#}, {#})\nKeep rows where the value is/is not in the provided set of numbers. Comparable to  R’s %in% operator. Works for bare numbers or quoted characters\n\n\nLIKE / NOT LIKE\nWHERE {column} LIKE \"%{character}%\"\nKeeps rows where the value has/doesn’t have at least a partial string match to the provided character (e.g., “mar” in “march”). This is case insensitive!\n\n\nLIKE / NOT LIKE\nWHERE {column} LIKE \"{character}_\"\nKeeps rows where the value matches the string plus one character. Excludes an exact string match without that additional character. This is case insensitive!\n\n\nIS NULL / IS NOT NULL\nWHERE {column} IS NULL\nKeep rows where the specified column is/is not NA\n\n\n\n\n\n\nAliasing Data\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nAS\nFROM {table} AS {alias}\nCreate an alias of the specified table. Aliases can be used to increase clarity of tables. Subsequent code can then use the alias instead of the original/actual table name. This also works for SELECT\n\n\n\n\n\n\nJoining Data\nAll JOIN functions require ON as well. Note also that ON assumes the left column name(s) corresponds to the left table and vice versa but you can also specify the second table’s key explicitly with a period separating the table from its key (e.g., {table B}.{table B key}).\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nINNER JOIN\nFROM {table A} INNER JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in both tables’ key columns. Returns all columns from both tables where the relevant match is found. Note also that JOIN is equivalent to INNER JOIN but the longer form is retained here for the sake of precision\n\n\nLEFT JOIN\nFROM {table A} LEFT JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in table A’s key column. Returns all columns from both tables where the relevant match is found\n\n\nRIGHT JOIN\nFROM {table A} RIGHT JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in table B’s key column. Returns all columns from both tables where the relevant match is found\n\n\nFULL JOIN\nFROM {table A} FULL JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in either tables’ key column. Returns all columns from both tables where the relevant match is found\n\n\n\n\n\n\n\nORDER BY Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nASC / DESC\nORDER BY {column} ASC\nOrder the rows in ascending/descending order of the provided column\n\n\n\n\n\n\nOFFSET Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nLIMIT\nOFFSET {number of rows} LIMIT {row number}\nSpecify from which row the offset rows should begin\n\n\n\n\n\n\nGROUP BY Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nHAVING\nHAVING {group condition}\nSame as WHERE but only works if you first use GROUP BY. If not using GROUP BY, use WHERE instead\n\n\n\n\n\n\nCREATE TABLE Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nIF NOT EXISTS\nCREATE TABLE IF NOT EXISTS {new table} ...\nAvoids the error that SQL will return if you try to make a new table with the same name as an existing one.\n\n\nBOOLEAN / INTEGER / FLOAT / DOUBLE / REAL\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of number data (boolean is 0-1, others are self-explanatory)\n\n\nCHARACTER / VARCHAR / TEXT\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of text data\n\n\nDATE / DATETIME\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of date data. Note that there are similar formatting issues here that you may experience with this type of data in other programming languages\n\n\nPRIMARY KEY / AUTOINCREMENT / UNIQUE / NOT NULL\nCREATE TABLE {new table} ({column} {DataType} {TableConstraint}, ...)\nConstraints that can be placed on a new column. The “primary key” is the row that uniquely identifies each row and ties it to some other relational table.\n\n\nPRIMARY KEY\nCREATE TABLE {new table} ({column} {DataType} PRIMARY KEY, ...)\nConstraints that can be placed on a new column. The “primary key” is the column that uniquely identifies each row and ties it to some other relational table\n\n\nAUTOINCREMENT\nCREATE TABLE {new table} ({column} {DataType} AUTOINCREMENT, ...)\nConstraints that can be placed on a new column. Only applies to integers. Only supported by some databases\n\n\nUNIQUE\nCREATE TABLE {new table} ({column} {DataType} UNIQUE, ...)\nConstraints that can be placed on a new column. Doesn’t allow repeated entries when inserting rows into this table. Differs from the “primary key” because it doesn’t necessarily have to be able to identify a specific row\n\n\nNOT NULL\nCREATE TABLE {new table} ({column} {DataType} NOT NULL, ...)\nConstraints that can be placed on a new column. Self-explanatory\n\n\nCHECK\nCREATE TABLE {new table} ({column} {DataType} CHECK({expression}), ...)\nAllows for checking of whether values to be inserted match some user-specified expression. Good for QA of new data\n\n\nFOREIGN KEY\nCREATE TABLE {new table} ({column} {DataType} FOREIGN KEY, ...)\nGuarantees that each value in this column is found in a column in another table\n\n\n\n\n\n\nALTER TABLE Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nADD\nALTER TABLE {table} ADD {column} {DataType} {TableConstraint} DEFAULT {default value}\nSimilar syntax to CREATE TABLE. Features that were optional for that function are still optional here\n\n\nDROP\nALTER TABLE {table} DROP {column}\nSimpler than some alternatives because you just have to name the function to be deleted\n\n\nRENAME\nALTER TABLE {table} RENAME {column} AS {column}\nMore permanent than the alias conferred by AS when used with SELECT",
-    "crumbs": [
-      "Data Science",
-      "SQL"
-    ]
-  },
-  {
-    "objectID": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d646f776e2d776964652d73686f7274203e7d7d-sql-order-of-operations",
-    "href": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d646f776e2d776964652d73686f7274203e7d7d-sql-order-of-operations",
-    "title": "Structured Query Language Tutorials",
-    "section": " SQL Order of Operations",
-    "text": "SQL Order of Operations\nThe general order of operations for a SQL query is as follows:\n\nFROM / JOIN\nWHERE & subordinates\nGROUP BY\nHAVING & subordinates\nSELECT & subordinates\nORDER BY & subordinates\nOFFSET & subordinates",
-    "crumbs": [
-      "Data Science",
-      "SQL"
-    ]
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#caveat-before-we-begin",
-    "href": "content/slides_multivariate-stats.html#caveat-before-we-begin",
-    "title": "Multivariate Statistics 101",
-    "section": "Caveat Before We Begin",
-    "text": "Caveat Before We Begin\n\n\n\nRead this book \n\n\n\n\nHas a complete R appendix for:\n\nEvery example\nEvery figure\nEvery operation\n\n\n\n\n\nEssentially the book is written in R Markdown\n\n\n\n\nBonus: actually pretty engaging to read!\n\nDespite subject matter"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#tutorial-outline",
-    "href": "content/slides_multivariate-stats.html#tutorial-outline",
-    "title": "Multivariate Statistics 101",
-    "section": "Tutorial Outline",
-    "text": "Tutorial Outline\n\n\nBackground\nResampling & Permutation\nMultivariate Data Visualization\nPrinciple Components Analysis\nNon-Metric Multidimensional Scaling"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#multivariate-background",
-    "href": "content/slides_multivariate-stats.html#multivariate-background",
-    "title": "Multivariate Statistics 101",
-    "section": "Multivariate Background",
-    "text": "Multivariate Background\n\nMultivariate data have more variables (p) than observations (q)\n\n\n\n\n\nI.e., more columns than rows\n\nTrue of most ecology/evolution datasets\n\n\n\n\n\n\n\nDiffers from univariate statistics\n\nUnivariate explores variation in one variable\nMultivariate explores variation in many variables (plus potential inter-relationships)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#resampling-methods",
-    "href": "content/slides_multivariate-stats.html#resampling-methods",
-    "title": "Multivariate Statistics 101",
-    "section": "Resampling Methods",
-    "text": "Resampling Methods\n\nFrequentist statistics uses distributions from theory\n\n\n\n\n\n\nResampling statistics uses distributions from data"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#theoretical-process",
-    "href": "content/slides_multivariate-stats.html#theoretical-process",
-    "title": "Multivariate Statistics 101",
-    "section": "Theoretical Process",
-    "text": "Theoretical Process\n\nTake samples from data (i.e., “re-sample”)\n\n\n\nCompare real observations to re-sampled groups\n\n\n\n\nEvaluate significance"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#permutation-notes",
-    "href": "content/slides_multivariate-stats.html#permutation-notes",
-    "title": "Multivariate Statistics 101",
-    "section": "Permutation Notes",
-    "text": "Permutation Notes\n\nPermutation methods are non-parametric\n\nBecause they don’t rely on a theoretical distribution\n\n\n\n\n\n\nPermutation methods are flexible\n\nCan assess standard & non-standard experimental designs\nHandle high-dimensional data (more variables than observations)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#two-major-flavors",
-    "href": "content/slides_multivariate-stats.html#two-major-flavors",
-    "title": "Multivariate Statistics 101",
-    "section": "Two Major “Flavors”",
-    "text": "Two Major “Flavors”\n\n\nFull Permutation\n\nPermute whole dataset\n\n\nResidual Permutation\n\nFit desired model\nPermute the residuals\n\nLess sensitive to outliers"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#multivariate-visualization",
-    "href": "content/slides_multivariate-stats.html#multivariate-visualization",
-    "title": "Multivariate Statistics 101",
-    "section": "Multivariate Visualization",
-    "text": "Multivariate Visualization\n\nTypically involves “ordination”\n\n\n\n\n\nFrequently uses “multidimensional scaling”\n\nI.e., getting from many variables to fewer, more easily visualizable variables\nStill representative of multivariate nature of data\n\n\n\n\n\n\n\nCommon ordination methods include:\n\nPrincipal Components Analysis (PCA)\nPrincipal Coordinates Analysis (PCoA)\nNonmetric Multidimensional Scaling (NMS)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#principle-components-analysis-1",
-    "href": "content/slides_multivariate-stats.html#principle-components-analysis-1",
-    "title": "Multivariate Statistics 101",
-    "section": "Principle Components Analysis",
-    "text": "Principle Components Analysis\n\nGoal: reduce number of variables\n\n\n\n\n\nMechanism: create combinations of existing variables to summarize variation\n\nWant each combination to contain as much variation as possible\nSuch that you approach 100% variation summarized in only a few combinations\n\n\n\n\n\n\n\nResult: number of principal components equal to number of observations\n\nEach principle component has a known % variation explained"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#pca-process",
-    "href": "content/slides_multivariate-stats.html#pca-process",
-    "title": "Multivariate Statistics 101",
-    "section": "PCA Process",
-    "text": "PCA Process\n\nFor variables (Xi) you want to create indices (Ik)\n\n\n\n\n\nConsider the following example:\n\nI1 = X1 + X2 + X3 + X4 + X5\nI2 = X1 - X2 + X3 + X4 + X5\nI3 = X1 - X2 - X3 + X4 + X5\n…\nIk = X1 - X2 - X3 - X4 - X5"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#pca-special-consideration-1",
-    "href": "content/slides_multivariate-stats.html#pca-special-consideration-1",
-    "title": "Multivariate Statistics 101",
-    "section": "PCA Special Consideration 1",
-    "text": "PCA Special Consideration 1\n\nAxis orthogonality\n\nAxes are “constrained to orthogonality” because of goal of maximized explained variation\nPlain language: PC axes are perpendicular to one another\n\n\n\n\n\n\nMeans PC3 through PCn are defined as soon as PC1 and PC2 are\n\nFocusing on early PCs reduces the relevance of this issue"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#pca-special-consideration-2",
-    "href": "content/slides_multivariate-stats.html#pca-special-consideration-2",
-    "title": "Multivariate Statistics 101",
-    "section": "PCA Special Consideration 2",
-    "text": "PCA Special Consideration 2\n\nNot a hypothesis test\n\n\n\n\n\nPCA is great for visualizing patterns in data\n\nNot good for statistical evaluation\n\n\n\n\n\n\n\nI.e., PCA cannot–by itself–show support for your hypothesis"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#nonmetric-multidimensional-scaling",
-    "href": "content/slides_multivariate-stats.html#nonmetric-multidimensional-scaling",
-    "title": "Multivariate Statistics 101",
-    "section": "Nonmetric Multidimensional Scaling",
-    "text": "Nonmetric Multidimensional Scaling\n\nGoal: reduce number of variables\n\nSame as PCA!\n\n\n\n\n\n\nMechanism: scale dissimilarity of points to minimize “stress”\n\n“dissimilarity” != “distance”\nStress is a metric for tension between true spatial configuration of points versus the arrangement of their dissimilarity\n\n\n\n\n\n\n\nResult: number of NMS axes is defined by the user\n\nNMS reports stress of “best” solution (essentially a goodness of fit metric)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#nms-process",
-    "href": "content/slides_multivariate-stats.html#nms-process",
-    "title": "Multivariate Statistics 101",
-    "section": "NMS Process",
-    "text": "NMS Process\n\nChoose a starting configuration of points (randomly)\n\n\n\n\nMove points around and measure stress at each configuration\n\n\n\n\nRepeat until stress has been minimized\n\n\n\n\nReturn to step 1 with different starting points\n\nNecessary to avoid local stress minima\n\n\n\n\n\nContinue 1-4 until confident true minimum stress configuration has been found"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#nms-helicopter-analogy",
-    "href": "content/slides_multivariate-stats.html#nms-helicopter-analogy",
-    "title": "Multivariate Statistics 101",
-    "section": "NMS Helicopter Analogy",
-    "text": "NMS Helicopter Analogy"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#prepare",
-    "href": "content/slides_multivariate-stats.html#prepare",
-    "title": "Multivariate Statistics 101",
+    "objectID": "content/slides_random-forest.html#prepare",
+    "href": "content/slides_random-forest.html#prepare",
+    "title": "Random Forest in R",
     "section": "Prepare",
-    "text": "Prepare\n\nFirst, you’ll need to install and load a few  R packages\n\nWhile not technically necessary, the librarian package makes library management much simpler\n\n\n\n\n\n# Install librarian (if you need to)\n# install.packages(\"librarian\")\n\n# Install (if not already present) and load needed libraries\nlibrarian::shelf(vegan, RRPP, scatterplot3d, TeachingDemos, supportR)"
+    "text": "Prepare\n\nFirst, you’ll need to install and load a few  R packages\n\nWhile not technically necessary, the librarian package makes library management much simpler\n\n\n\n\n\n# Install librarian (if you need to)\n# install.packages(\"librarian\")\n\n# Install (if not already present) and load needed libraries\nlibrarian::shelf(tidyverse, randomForest, permimp, vegan)\n\n\nThe downloaded binary packages are in\n    /var/folders/9m/7tv5z0_j2q34mnkv7907vm540000gn/T//Rtmp60b1XC/downloaded_packages"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#lichen-data",
-    "href": "content/slides_multivariate-stats.html#lichen-data",
-    "title": "Multivariate Statistics 101",
+    "objectID": "content/slides_random-forest.html#lichen-data",
+    "href": "content/slides_random-forest.html#lichen-data",
+    "title": "Random Forest in R",
     "section": "Lichen Data",
-    "text": "Lichen Data\n\nThe vegan package includes some lichen community composition data we can use for exploratory purposes\n\n\n\n\nWe’ll begin by loading that and creating artificial groups for later analysis\n\n\n\n\n# Load vegan's lichen dataset\nutils::data(\"varespec\", package = 'vegan')\n\n# Make some columns of known number of groups\ntreatment &lt;- c(rep.int(\"Trt1\", (nrow(varespec)/4)),\n               rep.int(\"Trt2\", (nrow(varespec)/4)),\n               rep.int(\"Trt3\", (nrow(varespec)/4)),\n               rep.int(\"Trt4\", (nrow(varespec)/4)))\n\n# And combine them into a single data object\nlichen_df &lt;- cbind(treatment, varespec)"
+    "text": "Lichen Data\n\nThe vegan package includes some lichen community composition data we can use for exploratory purposes\n\n\n\n\nWe’ll begin by loading that data (with some minor wrangling)\n\n\n# Load vegan's lichen dataset & associated chemistry dataset\nutils::data(\"varespec\", package = 'vegan')\nutils::data(\"varechem\", package = 'vegan')\n\n# Get one lichen species' cover information separate\nlichen_sp &lt;- dplyr::select(varespec, Callvulg)\n\n# Attach the single species to the chemistry data\nlichen_df &lt;- cbind(lichen_sp, varechem)"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#data-structure",
-    "href": "content/slides_multivariate-stats.html#data-structure",
-    "title": "Multivariate Statistics 101",
+    "objectID": "content/slides_random-forest.html#data-structure",
+    "href": "content/slides_random-forest.html#data-structure",
+    "title": "Random Forest in R",
     "section": "Data Structure",
-    "text": "Data Structure\n\nThis data object now has the following structure:\n\n\n# Check lichen data structure\nstr(lichen_df)\n\n'data.frame':   24 obs. of  45 variables:\n $ treatment: chr  \"Trt1\" \"Trt1\" \"Trt1\" \"Trt1\" ...\n $ Callvulg : num  0.55 0.67 0.1 0 0 ...\n $ Empenigr : num  11.13 0.17 1.55 15.13 12.68 ...\n $ Rhodtome : num  0 0 0 2.42 0 0 1.55 0 0.35 0.07 ...\n $ Vaccmyrt : num  0 0.35 0 5.92 0 ...\n $ Vaccviti : num  17.8 12.1 13.5 16 23.7 ...\n $ Pinusylv : num  0.07 0.12 0.25 0 0.03 0.12 0.1 0.1 0.05 0.12 ...\n $ Descflex : num  0 0 0 3.7 0 0.02 0.78 0 0.4 0 ...\n $ Betupube : num  0 0 0 0 0 0 0.02 0 0 0 ...\n $ Vacculig : num  1.6 0 0 1.12 0 0 2 0 0.2 0 ...\n $ Diphcomp : num  2.07 0 0 0 0 0 0 0 0 0.07 ...\n $ Dicrsp   : num  0 0.33 23.43 0 0 ...\n $ Dicrfusc : num  1.62 10.92 0 3.63 3.42 ...\n $ Dicrpoly : num  0 0.02 1.68 0 0.02 0.02 0 0.23 0.2 0 ...\n $ Hylosple : num  0 0 0 6.7 0 0 0 0 9.97 0 ...\n $ Pleuschr : num  4.67 37.75 32.92 58.07 19.42 ...\n $ Polypili : num  0.02 0.02 0 0 0.02 0.02 0 0 0 0 ...\n $ Polyjuni : num  0.13 0.23 0.23 0 2.12 1.58 0 0.02 0.08 0.02 ...\n $ Polycomm : num  0 0 0 0.13 0 0.18 0 0 0 0 ...\n $ Pohlnuta : num  0.13 0.03 0.32 0.02 0.17 0.07 0.1 0.13 0.07 0.03 ...\n $ Ptilcili : num  0.12 0.02 0.03 0.08 1.8 0.27 0.03 0.1 0.03 0.25 ...\n $ Barbhatc : num  0 0 0 0.08 0.02 0.02 0 0 0 0.07 ...\n $ Cladarbu : num  21.73 12.05 3.58 1.42 9.08 ...\n $ Cladrang : num  21.47 8.13 5.52 7.63 9.22 ...\n $ Cladstel : num  3.5 0.18 0.07 2.55 0.05 ...\n $ Cladunci : num  0.3 2.65 8.93 0.15 0.73 0.25 2.38 0.82 0.05 0.95 ...\n $ Cladcocc : num  0.18 0.13 0 0 0.08 0.1 0.17 0.15 0.02 0.17 ...\n $ Cladcorn : num  0.23 0.18 0.2 0.38 1.42 0.25 0.13 0.05 0.03 0.05 ...\n $ Cladgrac : num  0.25 0.23 0.48 0.12 0.5 0.18 0.18 0.22 0.07 0.23 ...\n $ Cladfimb : num  0.25 0.25 0 0.1 0.17 0.1 0.2 0.22 0.1 0.18 ...\n $ Cladcris : num  0.23 1.23 0.07 0.03 1.78 0.12 0.2 0.17 0.02 0.57 ...\n $ Cladchlo : num  0 0 0.1 0 0.05 0.05 0.02 0 0 0.02 ...\n $ Cladbotr : num  0 0 0.02 0.02 0.05 0.02 0 0 0.02 0.07 ...\n $ Cladamau : num  0.08 0 0 0 0 0 0 0 0 0 ...\n $ Cladsp   : num  0.02 0 0 0.02 0 0 0.02 0.02 0 0.07 ...\n $ Cetreric : num  0.02 0.15 0.78 0 0 0 0.02 0.18 0 0.18 ...\n $ Cetrisla : num  0 0.03 0.12 0 0 0 0 0.08 0.02 0.02 ...\n $ Flavniva : num  0.12 0 0 0 0.02 0.02 0 0 0 0 ...\n $ Nepharct : num  0.02 0 0 0 0 0 0 0 0 0 ...\n $ Stersp   : num  0.62 0.85 0.03 0 1.58 0.28 0 0.03 0.02 0.03 ...\n $ Peltapht : num  0.02 0 0 0.07 0.33 0 0 0 0 0.02 ...\n $ Icmaeric : num  0 0 0 0 0 0 0 0.07 0 0 ...\n $ Cladcerv : num  0 0 0 0 0 0 0 0 0 0 ...\n $ Claddefo : num  0.25 1 0.33 0.15 1.97 0.37 0.15 0.67 0.08 0.47 ...\n $ Cladphyl : num  0 0 0 0 0 0 0 0 0 0 ...\n\n\n\nEach column is an abbreviated lichen species name and the values are % cover"
+    "text": "Data Structure\n\nThis data object now has the following structure:\n\n\n# Check lichen data structure\nstr(lichen_df)\n\n'data.frame':   24 obs. of  15 variables:\n $ Callvulg: num  0.55 0.67 0.1 0 0 ...\n $ N       : num  19.8 13.4 20.2 20.6 23.8 22.8 26.6 24.2 29.8 28.1 ...\n $ P       : num  42.1 39.1 67.7 60.8 54.5 40.9 36.7 31 73.5 40.5 ...\n $ K       : num  140 167 207 234 181 ...\n $ Ca      : num  519 357 973 834 777 ...\n $ Mg      : num  90 70.7 209.1 127.2 125.8 ...\n $ S       : num  32.3 35.2 58.1 40.7 39.5 40.8 33.8 27.1 42.5 60.2 ...\n $ Al      : num  39 88.1 138 15.4 24.2 ...\n $ Fe      : num  40.9 39 35.4 4.4 3 ...\n $ Mn      : num  58.1 52.4 32.1 132 50.1 ...\n $ Zn      : num  4.5 5.4 16.8 10.7 6.6 9.1 7.4 5.2 9.3 9.1 ...\n $ Mo      : num  0.3 0.3 0.8 0.2 0.3 0.4 0.3 0.3 0.3 0.5 ...\n $ Baresoil: num  43.9 23.6 21.2 18.7 46 40.5 23 29.8 17.6 29.9 ...\n $ Humdepth: num  2.2 2.2 2 2.9 3 3.8 2.8 2 3 2.2 ...\n $ pH      : num  2.7 2.8 3 2.8 2.7 2.7 2.8 2.8 2.8 2.8 ..."
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#permutation-analysis",
-    "href": "content/slides_multivariate-stats.html#permutation-analysis",
-    "title": "Multivariate Statistics 101",
-    "section": "Permutation Analysis",
-    "text": "Permutation Analysis\n\nFirst, we’ll use the RRPP package to use permutation analysis\n\nHA: lichen community composition differs between at least two groups\nH0: lichen community composition does not differ\n\n\n\n\n\nNote that RRPP does require a special class of data object to perform analysis\n\n\n# Make the special data object class required by RRPP\nlichen_rpdf &lt;- RRPP::rrpp.data.frame(\"community\" = as.matrix(varespec),\n                                     \"treatment\" = lichen_df$treatment)\n\n# Fit permutation model\nlich_fit &lt;- RRPP::lm.rrpp(community ~ treatment, data = lichen_rpdf, iter = 999, RRPP = T)\n\n\nQuick argument explanation:\n\nThe iter argument is the number of permutations\nThe RRPP argument is whether to permute residuals (TRUE) or the full data (FALSE)"
+    "objectID": "content/slides_random-forest.html#random-forest",
+    "href": "content/slides_random-forest.html#random-forest",
+    "title": "Random Forest in R",
+    "section": "Random Forest",
+    "text": "Random Forest\n\nRun the random forest with the function and package of the same name\n\n\n# Actually do the random forest\nlich_rf &lt;- randomForest::randomForest(Callvulg ~ ., data = lichen_df, \n                                      ntree = 1000, mtry = 2, \n                                      na.action = na.omit,\n                                      keep.forest = T, keep.inbag = T)\n\n\n\n\nQuick argument explanation\n\n‘Y ~ .’ format of model means all other columns are (potential) predictors\nntree is the number of trees in the forest\nmtry is the number of variables per node in the tree"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#permutation-analysis-results",
-    "href": "content/slides_multivariate-stats.html#permutation-analysis-results",
-    "title": "Multivariate Statistics 101",
-    "section": "Permutation Analysis Results",
-    "text": "Permutation Analysis Results\n\nTo check the results, we can use the anova function\n\nThis also allows us to specify the desired effect type\n\n\n\n# Check out the results of the analysis!\nRRPP::anova.lm.rrpp(lich_fit, effect.type = \"F\", print.progress = F)\n\n\nAnalysis of Variance, using Residual Randomization\nPermutation procedure: Randomization of null model residuals \nNumber of permutations: 1000 \nEstimation method: Ordinary Least Squares \nSums of Squares and Cross-products: Type I \nEffect sizes (Z) based on F distributions\n\n          Df    SS     MS     Rsq      F     Z Pr(&gt;F)    \ntreatment  3 19602 6533.9 0.46682 5.8369 3.655  0.001 ***\nResiduals 20 22388 1119.4 0.53318                        \nTotal     23 41990                                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nCall: RRPP::lm.rrpp(f1 = community ~ treatment, iter = 999, RRPP = T,  \n    data = lichen_rpdf)\n\n\n\nNow we get a fairly standard ANOVA table\n\nThe Z column is the “Z score” and is essentially the effect size"
+    "objectID": "content/slides_random-forest.html#variable-importance-plot",
+    "href": "content/slides_random-forest.html#variable-importance-plot",
+    "title": "Random Forest in R",
+    "section": "Variable Importance Plot",
+    "text": "Variable Importance Plot\n\nWe can now generate a variable importance plot based on that random forest\n\n\n# Create variable importance plot\nrandomForest::varImpPlot(x = lich_rf, sort = T,\n                         n.var = (ncol(lichen_df) - 1),\n                         main = \"Variable Importance\")"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#permutation-pairwise-comparisons",
-    "href": "content/slides_multivariate-stats.html#permutation-pairwise-comparisons",
-    "title": "Multivariate Statistics 101",
-    "section": "Permutation Pairwise Comparisons",
-    "text": "Permutation Pairwise Comparisons\n\nOnce we have our main results, we can also get pairwise comparison results\n\n\n# Perform pairwise comparisons\nlich_pairs &lt;- RRPP::pairwise(fit = lich_fit, groups = treatment)\n\n# Check results\nsummary(lich_pairs)\n\n\nPairwise comparisons\n\nGroups: Trt1 Trt2 Trt3 Trt4 \n\nRRPP: 1000 permutations\n\nLS means:\nVectors hidden (use show.vectors = TRUE to view)\n\nPairwise distances between means, plus statistics\n                 d UCL (95%)          Z Pr &gt; d\nTrt1:Trt2 16.48128  39.64863 -0.7289177  0.760\nTrt1:Trt3 38.04299  40.10757  1.5478150  0.067\nTrt1:Trt4 59.41369  38.99550  2.9255939  0.001\nTrt2:Trt3 37.15261  38.01919  1.5148939  0.063\nTrt2:Trt4 62.40360  39.28595  3.0093479  0.001\nTrt3:Trt4 50.44284  40.37863  2.2553908  0.005\n\n\n\nThese show that the fourth treatment significantly differs from the other three\n\nAnd the third marginally differs from the first and second"
+    "objectID": "content/slides_random-forest.html#conditional-permutation-importance-cpi",
+    "href": "content/slides_random-forest.html#conditional-permutation-importance-cpi",
+    "title": "Random Forest in R",
+    "section": "Conditional Permutation Importance (CPI)",
+    "text": "Conditional Permutation Importance (CPI)\n\nWe can use that random forest to perform conditional permutation\n\n\n# Implement conditional permutation\nhigh_thresh &lt;- permimp::permimp(object = lich_rf, conditional = T,\n                                # Note the threshold is set to 0.95\n                               threshold = 0.95, do_check = F, progressBar = F)\n\n# Make CPI plot\nplot(high_thresh, type = \"box\", horizontal = T)"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#multivariate-data-visualization-1",
-    "href": "content/slides_multivariate-stats.html#multivariate-data-visualization-1",
-    "title": "Multivariate Statistics 101",
-    "section": "Multivariate Data Visualization",
-    "text": "Multivariate Data Visualization\n\nThere are a few non-ordination ways of doing multivariate visualization\n\nNote that these are mostly for exploratory purposes\n\n\n\n\n\nThey’re still helpful for checking the general ‘vibe’ of the data\n\nbut they may not hold up to formal review processes"
+    "objectID": "content/slides_random-forest.html#cpi---thresholds",
+    "href": "content/slides_random-forest.html#cpi---thresholds",
+    "title": "Random Forest in R",
+    "section": "CPI - Thresholds",
+    "text": "CPI - Thresholds\n\nAs you might imagine, the threshold you pick can have a dramatic effect!\n\n\n# Implement conditional permutation\nlow_thresh &lt;- permimp::permimp(object = lich_rf, conditional = T,\n                               # Note the lower threshold\n                               threshold = 0.50, do_check = F, progressBar = F)\n\n# Make CPI plot\nplot(low_thresh, type = \"box\", horizontal = T)"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#d-scatterplot",
-    "href": "content/slides_multivariate-stats.html#d-scatterplot",
-    "title": "Multivariate Statistics 101",
-    "section": "3D Scatterplot",
-    "text": "3D Scatterplot\n\nPerhaps the simplest mode of multivariate data visualization is just to make a 3D scatterplot!\n\nStill technically counts as “multivariate” visualization\n\n\n\n\n\nPrimary benefit is that interpretation is pretty straightforward\n\n\n# Make 3D scatterplot with `scatterplot3d` library\nscatterplot3d::scatterplot3d(lichen_df$Callvulg, lichen_df$Empenigr, lichen_df$Rhodtome,\n                     xlab = \"Callvulg\", ylab = \"Empenigr\", zlab = \"Rhodtome\")"
+    "objectID": "content/slides_random-forest.html#exploratory-plotting",
+    "href": "content/slides_random-forest.html#exploratory-plotting",
+    "title": "Random Forest in R",
+    "section": "Exploratory Plotting",
+    "text": "Exploratory Plotting\n\nLet’s graph the response against the four ‘most important’ variables\n\nThis part is just for fun!"
   },
   {
-    "objectID": "content/slides_multivariate-stats.html#chernoff-faces",
-    "href": "content/slides_multivariate-stats.html#chernoff-faces",
-    "title": "Multivariate Statistics 101",
-    "section": "Chernoff Faces",
-    "text": "Chernoff Faces\n\nSome people have tried to make human’s capacity for comparing faces into a tool for data visualization\n\nData are transformed into human(-ish) faces with different dimensions\nI find these very scary\n\n\n\n# Make a matrix out of your desired data\nlich_mat &lt;- data.matrix(varespec)\n\n# Generate Chernoff face graph\nTeachingDemos::faces2(lich_mat, labels = lichen_df$treatment, scale = \"center\")"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#star-plots",
-    "href": "content/slides_multivariate-stats.html#star-plots",
-    "title": "Multivariate Statistics 101",
-    "section": "Star Plots",
-    "text": "Star Plots\n\nPerhaps most usefully, you can just make “star plots” to check multivariate data\n\n\n# Create star plots\ngraphics::stars(x = varespec, labels = lichen_df$treatment, key.loc = c(16, 9))"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#principal-components",
-    "href": "content/slides_multivariate-stats.html#principal-components",
-    "title": "Multivariate Statistics 101",
-    "section": "Principal Components",
-    "text": "Principal Components\n\nBefore we can visualize PCA results, we need to actually identify PC axes!\n\n\n# Perform Principal Components Analysis\nlich_pc &lt;- prcomp(x = varespec)\n\n# Summarize it to calculate '% variation explained' for each PC axis\nlich_pc_smry &lt;- summary(lich_pc)\n\n# Check the structure of the summarized object\nstr(lich_pc_smry)\n\nList of 6\n $ sdev      : num [1:24] 31.35 21.55 11.5 8.6 6.96 ...\n $ rotation  : num [1:44, 1:24] -0.01399 0.01566 -0.00646 -0.05168 0.00858 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:44] \"Callvulg\" \"Empenigr\" \"Rhodtome\" \"Vaccmyrt\" ...\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n $ center    : Named num [1:44] 1.88 6.33 0.35 2.11 11.46 ...\n  ..- attr(*, \"names\")= chr [1:44] \"Callvulg\" \"Empenigr\" \"Rhodtome\" \"Vaccmyrt\" ...\n $ scale     : logi FALSE\n $ x         : num [1:24, 1:24] -10.8 -27.8 -25.7 -31.8 -19.6 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:24] \"18\" \"15\" \"24\" \"27\" ...\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n $ importance: num [1:3, 1:24] 31.352 0.538 0.538 21.548 0.254 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:3] \"Standard deviation\" \"Proportion of Variance\" \"Cumulative Proportion\"\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n - attr(*, \"class\")= chr \"summary.prcomp\""
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#principal-components-ordination",
-    "href": "content/slides_multivariate-stats.html#principal-components-ordination",
-    "title": "Multivariate Statistics 101",
-    "section": "Principal Components Ordination",
-    "text": "Principal Components Ordination\n\n# With that done, we can make a graph of that information!\nplot(x = lich_pc$x[,1], y = lich_pc$x[,2], pch = 20, \n     ## And do some fancy axis labels to get 'variation explained' in the plot\n     xlab = paste0(\"PC1 (\", (lich_pc_smry$importance[2, 1] * 100), \" % variation explained)\"), \n     ylab = paste0(\"PC2 (\", (lich_pc_smry$importance[2, 2] * 100), \" % variation explained)\"))"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#non-metric-multidimensional-scaling-1",
-    "href": "content/slides_multivariate-stats.html#non-metric-multidimensional-scaling-1",
-    "title": "Multivariate Statistics 101",
-    "section": "Non-Metric Multidimensional Scaling",
-    "text": "Non-Metric Multidimensional Scaling\n\nJust like PCA, we need to start by actually performing the scaling step\n\n\n\n\nSee here:\n\n\n# Perform NMS ordination\nlich_mds &lt;- vegan::metaMDS(comm = varespec, distance = \"bray\", k = 2, try = 50,\n                           autotransform = F, expand = F)\n\n\n\n\nQuick explanation of (some of) the arguments\n\ndistance is your preferred metric for dissimilarity\nk is the number of axes to scale to (typically 2 for standard plotting)\ntry is the number of starting data configurations (remember the helicopter analogy!)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#nms-ordination",
-    "href": "content/slides_multivariate-stats.html#nms-ordination",
-    "title": "Multivariate Statistics 101",
-    "section": "NMS Ordination",
-    "text": "NMS Ordination\n\nFortunately, we can use a nice ordination function from the supportR package to make the graph\n\n\n# Create NMS ordination\nsupportR::nms_ord(mod = lich_mds, groupcol = lichen_df$treatment)"
-  },
-  {
-    "objectID": "content/slides_multivariate-stats.html#thanks-questions",
-    "href": "content/slides_multivariate-stats.html#thanks-questions",
-    "title": "Multivariate Statistics 101",
+    "objectID": "content/slides_random-forest.html#thanks-questions",
+    "href": "content/slides_random-forest.html#thanks-questions",
+    "title": "Random Forest in R",
     "section": "Thanks! Questions?",
     "text": "Thanks! Questions?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#a-guide-to-your-process",
-    "href": "content/slides_data-viz-with-r.html#a-guide-to-your-process",
-    "title": "Data Visualization With R",
-    "section": "A Guide to Your Process",
-    "text": "A Guide to Your Process\nScheduling\nLearning Objectives\nPractice\nSupporting Information\nClass Discussion"
+    "objectID": "content/slides_four-player-model.html#outline",
+    "href": "content/slides_four-player-model.html#outline",
+    "title": "The Four Player Model",
+    "section": "Outline",
+    "text": "Outline\n\n\nBackground\nModel Overview\nStuck Communication Patterns"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#todays-plan",
-    "href": "content/slides_data-viz-with-r.html#todays-plan",
-    "title": "Data Visualization With R",
-    "section": "Today’s Plan",
-    "text": "Today’s Plan\n\nCore ggplot\nAdding geometries\nMultiple geometries\nSetting color\nCustomizing colors"
+    "objectID": "content/slides_four-player-model.html#background-1",
+    "href": "content/slides_four-player-model.html#background-1",
+    "title": "The Four Player Model",
+    "section": "Background",
+    "text": "Background\n\nDesigned by David Kantor\n\n\n\n\n\nDiagnoses & helps resolve “stuck” communication\n\n\n\n\n\n\nBased on 30+ years of research on groups"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#todays-learning-objectives",
-    "href": "content/slides_data-viz-with-r.html#todays-learning-objectives",
-    "title": "Data Visualization With R",
-    "section": "Today’s Learning Objectives",
-    "text": "Today’s Learning Objectives\nAfter today’s session you will be able to:\n\n\nCreate ggplot2 graphs\nModify ggplot2 graph aesthetics and customize labels / colors"
+    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication",
+    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication",
+    "title": "The Four Player Model",
+    "section": "Four Actions of Effective Communication",
+    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#data-visualization",
-    "href": "content/slides_data-viz-with-r.html#data-visualization",
-    "title": "Data Visualization With R",
-    "section": "Data Visualization",
-    "text": "Data Visualization\n\nFundamental part of scientific process\n\n\n\n\n\nImportant for:\n\nFigures in papers / presentations\n“Eyeball test” of statistical results\nIdentifying errors in data (e.g., unreasonably high/low points, typos, etc.)\n\n\n\n\n\n\n\nNote on word choice\n\nVisualization == figures == graphs == plots\n“Figures” are implicitly publication-quality but fundamentally still graphs"
+    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-1",
+    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-1",
+    "title": "The Four Player Model",
+    "section": "Four Actions of Effective Communication",
+    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#data-viz-in-r",
-    "href": "content/slides_data-viz-with-r.html#data-viz-in-r",
-    "title": "Data Visualization With R",
-    "section": "Data Viz in R",
-    "text": "Data Viz in R\nTwo main options for data viz in R:\n\n\nBase R\n\nFrom base R\nSimple but functional\nBase R function syntax\n\n\nggplot2\n\nFrom ggplot2 package\nModular functions allow range of complexity\nSyntax similar to tidyverse but not identical\nName derived from Grammar of Graphics"
+    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-2",
+    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-2",
+    "title": "The Four Player Model",
+    "section": "Four Actions of Effective Communication",
+    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#data-viz-in-r-1",
-    "href": "content/slides_data-viz-with-r.html#data-viz-in-r-1",
-    "title": "Data Visualization With R",
-    "section": "Data Viz in R",
-    "text": "Data Viz in R\nTwo main options for data viz in R:\n\n\nBase R\n\n\n\n\n\n\n\n\n\n\nggplot2"
+    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-3",
+    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-3",
+    "title": "The Four Player Model",
+    "section": "Four Actions of Effective Communication",
+    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information\n\nOppose  - Challenge or disagree with an idea, action, or suggested direction"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#plot-structure-ggplot2",
-    "href": "content/slides_data-viz-with-r.html#plot-structure-ggplot2",
-    "title": "Data Visualization With R",
-    "section": "Plot Structure: ggplot2",
-    "text": "Plot Structure: ggplot2\n\nRequires three components (+ optional fourth)\n\n\n\n\nData object to plot\n\n\n\nMapping aesthetics\n\nE.g., which column is on each axis, etc.\nI.e., which variable is “mapped to” a given plot component\n\n\n\n\n\nOne or more geometries\n\nDetermines what type of plot you have\n\n\n\n\n\nTheme elements\n\nControls plot-level formatting"
+    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-4",
+    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-4",
+    "title": "The Four Player Model",
+    "section": "Four Actions of Effective Communication",
+    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information\n\nOppose  - Challenge or disagree with an idea, action, or suggested direction\nBystand  - Add a neutral perspective\n\nArticulate what’s happening in a conversation"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#core-ggplot-creation",
-    "href": "content/slides_data-viz-with-r.html#core-ggplot-creation",
-    "title": "Data Visualization With R",
-    "section": "Core ggplot Creation",
-    "text": "Core ggplot Creation\n\nCore plot is just data object + aesthetics\n\nTells ggplot to create a plot with specified axes\n\n\n\n\n\n\nData object is inherited by every other layer of the plot\n\nSo only needs to be specified once!\n\n\n\n\n\n\n\nWhat aesthetics can you specify?\n\nX/Y axes\nColor(s) of geometries"
+    "objectID": "content/slides_four-player-model.html#the-model",
+    "href": "content/slides_four-player-model.html#the-model",
+    "title": "The Four Player Model",
+    "section": "The Model",
+    "text": "The Model"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#core-graph-syntax",
-    "href": "content/slides_data-viz-with-r.html#core-graph-syntax",
-    "title": "Data Visualization With R",
-    "section": "Core Graph Syntax",
-    "text": "Core Graph Syntax\n\nFundamental graph syntax requires two functions:\n\nggplot\naes\n\n\n\n\n\nCheck out this example:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var))"
+    "objectID": "content/slides_four-player-model.html#group-conversations",
+    "href": "content/slides_four-player-model.html#group-conversations",
+    "title": "The Four Player Model",
+    "section": "Group Conversations",
+    "text": "Group Conversations\n\nEach action in a discussion can be coded into this model\n\nMost of us default to one we’re comfortable with\n\n\n\n\n\n\nEffective conversations require listening & all four modes\n\n\n\n\n\n\nThere are common “stuck” patterns when not doing this"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#core-ggplot2",
-    "href": "content/slides_data-viz-with-r.html#core-ggplot2",
-    "title": "Data Visualization With R",
-    "section": "Core ggplot2",
-    "text": "Core ggplot2\n\n\nGet prepared for this practice\n\nCreate a script for this week\nDownload and read in the “minnow.csv” data\n\n\n\n\n\n\nUsing ggplot2, make a graph with the minnow data where:\n\nFish species is on the X axis\nDiameter of fish nest is on the Y axis\n\n\n\n\n\n\n\nWhat does the resulting graph look like?"
+    "objectID": "content/slides_four-player-model.html#stuck---serial-moves",
+    "href": "content/slides_four-player-model.html#stuck---serial-moves",
+    "title": "The Four Player Model",
+    "section": "Stuck - Serial Moves",
+    "text": "Stuck - Serial Moves\n\n\n\n\nLots of idea generation\n\n\n\n\nMay feel like a barrage\n\n\n\n\nNo clear thread, decision, or follow through"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#core-ggplot2-1",
-    "href": "content/slides_data-viz-with-r.html#core-ggplot2-1",
-    "title": "Data Visualization With R",
-    "section": "Core ggplot2",
-    "text": "Core ggplot2"
+    "objectID": "content/slides_four-player-model.html#unstick-serial-moves",
+    "href": "content/slides_four-player-model.html#unstick-serial-moves",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Serial Moves",
+    "text": "‘Unstick’ Serial Moves\n\nFollow   Give momentum to a particular move\n\n\n\n\nFor example:\n\nCan we go back to the idea that Jose put on the table? That felt like a topic that could really use our attention. Shall we focus there?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#plot-type-geometries",
-    "href": "content/slides_data-viz-with-r.html#plot-type-geometries",
-    "title": "Data Visualization With R",
-    "section": "Plot Type & Geometries",
-    "text": "Plot Type & Geometries\n\nWhy does the plot not have anything on it?\n\nBecause ggplot2 needs you to specify your geometry!\n\n\n\n\n\n\nGeometries are functions you add to a plot to make the desired plot type\n\nAll start with geom_...\nE.g., geom_bar, geom_point, etc.\n\n\n\n\n\n\n\nGeometry determines the type of plot\n\nE.g., bar plot, scatterplot, etc."
+    "objectID": "content/slides_four-player-model.html#unstick-serial-moves-1",
+    "href": "content/slides_four-player-model.html#unstick-serial-moves-1",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Serial Moves",
+    "text": "‘Unstick’ Serial Moves\n\nOppose   Offer an effective oppose to a move\n\n\n\n\nFor example:\n\nWe’ve heard a lot of different ideas. I’d like to focus on the one Amelia laid out. I’m interested in the research question, but I don’t think machine learning is going to be the most productive approach. Can we dig in to this one?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#adding-elements",
-    "href": "content/slides_data-viz-with-r.html#adding-elements",
-    "title": "Data Visualization With R",
-    "section": "Adding Elements",
-    "text": "Adding Elements\n\nUse + to add geometries to a plot\n\n\n\n\n\nExample syntax:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var)) +\n    # Make it a scatterplot\n    geom_point()\n\n\n\n\n\nThis syntax is unique to ggplot2\n\nRefers to stacked layers of plot information"
+    "objectID": "content/slides_four-player-model.html#unstick-serial-moves-2",
+    "href": "content/slides_four-player-model.html#unstick-serial-moves-2",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Serial Moves",
+    "text": "‘Unstick’ Serial Moves\n\nBystand   Bring awareness to and disrupt the dynamic\n\n\n\n\nFor example:\n\nHey gang, we’re 20 minutes into our call and we’ve put a lot of different topics on the table. Where do we want to focus ourselves so we can walk away with some clear next steps?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#geometries",
-    "href": "content/slides_data-viz-with-r.html#geometries",
-    "title": "Data Visualization With R",
-    "section": "Geometries",
-    "text": "Geometries\n\n\nLet’s practice adding geometries!\n\nCopy the code you wrote for the previous graph\nAdd a + to the end of the line\nIn the next line add geom_point()\n\n\n\n\n\n\nWhat does that give you?\n\n\n\n\n\n\nCopy that code and change geom_point() to geom_boxplot()\n\nWhat do you have now?"
+    "objectID": "content/slides_four-player-model.html#stuck---polite-discussion",
+    "href": "content/slides_four-player-model.html#stuck---polite-discussion",
+    "title": "The Four Player Model",
+    "section": "Stuck - Polite Discussion",
+    "text": "Stuck - Polite Discussion\n\n\n\n\nMoves are followed with little discussion or resistance\n\n\n\n\nA.k.a. “Courteous Compliance”"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#geometries-1",
-    "href": "content/slides_data-viz-with-r.html#geometries-1",
-    "title": "Data Visualization With R",
-    "section": "Geometries",
-    "text": "Geometries"
+    "objectID": "content/slides_four-player-model.html#unstick-polite-discussion",
+    "href": "content/slides_four-player-model.html#unstick-polite-discussion",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Polite Discussion",
+    "text": "‘Unstick’ Polite Discussion\n\nOppose   Prompt an effective oppose\n\n\n\n\nFor example:\n\nWho sees it differently?\n\n\nWhat’s at risk here?\n\n\nWhat other angles should we consider?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#temperature-check",
-    "href": "content/slides_data-viz-with-r.html#temperature-check",
-    "title": "Data Visualization With R",
-    "section": "Temperature Check",
-    "text": "Temperature Check\nHow are you Feeling?"
+    "objectID": "content/slides_four-player-model.html#unstick-polite-discussion-1",
+    "href": "content/slides_four-player-model.html#unstick-polite-discussion-1",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Polite Discussion",
+    "text": "‘Unstick’ Polite Discussion\n\nBystand   Invite a bystand\n\n\n\n\nFor example:\n\nWhere is the group right now?\n\n\nWhat are you noticing?\n\n\nIs there an elephant in the room that needs to be named?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#geometries-cont.",
-    "href": "content/slides_data-viz-with-r.html#geometries-cont.",
-    "title": "Data Visualization With R",
-    "section": "Geometries Cont.",
-    "text": "Geometries Cont.\n\nGeometries “know” what data to use because of your core plot\n\nI.e., in your top-level ggplot and aes functions\n\n\n\n\n\n\nGeometries do support arguments but minimal graphs don’t use them\n\n\n\n\n\n\nMappings/aesthetics inherited from top to bottom"
+    "objectID": "content/slides_four-player-model.html#stuck---debate",
+    "href": "content/slides_four-player-model.html#stuck---debate",
+    "title": "The Four Player Model",
+    "section": "Stuck - Debate",
+    "text": "Stuck - Debate\n\n\n\n\nIndividuals are locked in a back and forth\n\nMay be just two people involved\n\n\n\n\n\nEach move is met with resistance / opposition"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries",
-    "href": "content/slides_data-viz-with-r.html#multiple-geometries",
-    "title": "Data Visualization With R",
-    "section": "Multiple Geometries",
-    "text": "Multiple Geometries\n\nYou can add multiple geometries to the same plot!\n\nBut order matters!\n\n\n\n\n\n\nGeometries added later are “in front” of earlier geometries\n\n\n\n\n\n\nSimilar to how first geometry is “in front” of core ggplot"
+    "objectID": "content/slides_four-player-model.html#unstick-debate",
+    "href": "content/slides_four-player-model.html#unstick-debate",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Debate",
+    "text": "‘Unstick’ Debate\n\nFollow   Invite a follow on one of the moves\n\n\n\n\nFor example:\n\nWhat do you like about the proposal on the table?\n\n\nWhat do you agree with that we could build upon?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries-1",
-    "href": "content/slides_data-viz-with-r.html#multiple-geometries-1",
-    "title": "Data Visualization With R",
-    "section": "Multiple Geometries",
-    "text": "Multiple Geometries\n\n\nMake a graph with both geom_boxplot and geom_point\n\nAdd a + after whichever you put first, then put the other\n\n\n\n\n\n\nWhat happens if geom_boxplot is first?\n\n\n\n\n\n\nVersus if geom_point is first?"
+    "objectID": "content/slides_four-player-model.html#unstick-debate-1",
+    "href": "content/slides_four-player-model.html#unstick-debate-1",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Debate",
+    "text": "‘Unstick’ Debate\n\nOppose   Coach for a more effective oppose\n\n\n\n\nFor example:\n\nWhat elements of this do you agree with–or at least 2% agree with?\n\n\nIn your opinion, what would need to be changed to make this work?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries-2",
-    "href": "content/slides_data-viz-with-r.html#multiple-geometries-2",
-    "title": "Data Visualization With R",
-    "section": "Multiple Geometries",
-    "text": "Multiple Geometries\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSee how points are “behind” boxplots on the left?"
+    "objectID": "content/slides_four-player-model.html#unstick-debate-2",
+    "href": "content/slides_four-player-model.html#unstick-debate-2",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Debate",
+    "text": "‘Unstick’ Debate\n\nBystand   - Invite a bystand from someone less involved in the point-counterpoint\n\n\n\n\nFor example:\n\nIn addition to the two viewpoints on the table, I’d love to hear from some other perspectives.\n\n\nWhat are you noticing?\n\n\nWhat might we be missing?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#axis-titles",
-    "href": "content/slides_data-viz-with-r.html#axis-titles",
-    "title": "Data Visualization With R",
-    "section": "Axis Titles",
-    "text": "Axis Titles\n\nAxis titles default to column name passed to aes\n\n\n\n\n\nGood column names are usually not good plot axis labels!\n\n\n\n\n\n\nColumn names should have no spaces / may or may not be capitalized\n\nPlot axes should have spaces and be at least somewhat capitalized\nUnits may be in parentheses"
+    "objectID": "content/slides_four-player-model.html#stuck---covert-opposition",
+    "href": "content/slides_four-player-model.html#stuck---covert-opposition",
+    "title": "The Four Player Model",
+    "section": "Stuck - Covert Opposition",
+    "text": "Stuck - Covert Opposition\n\n\n\n\n\nConversation appears harmonious but people have unspoken reservations\n\n\n\n\nOpposition tends to be expressed outside of the conversation\n\nOr harbored as resentment\n\n\n\n\n\nUneven power dynamics are often behind this pattern\n\nGroup members defer to those with more power or seniority"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#manual-axis-labels",
-    "href": "content/slides_data-viz-with-r.html#manual-axis-labels",
-    "title": "Data Visualization With R",
-    "section": "Manual Axis Labels",
-    "text": "Manual Axis Labels\n\nCan set labels manually to be prettier with labs function!\n\n\n\n\n\nlabs has arguments x and y that expect characters to put as titles\n\n\n\n\n\n\nExample syntax:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\")"
+    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition",
+    "href": "content/slides_four-player-model.html#unstick-covert-opposition",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Covert Opposition",
+    "text": "‘Unstick’ Covert Opposition\n\nOppose   Prompt a transparent oppose\n\n\n\n\nFor example:\n\nWho sees it differently?\n\n\nWhat’s at risk here?\n\n\nAre there some cons to the proposed idea?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#axis-labels",
-    "href": "content/slides_data-viz-with-r.html#axis-labels",
-    "title": "Data Visualization With R",
-    "section": "Axis Labels",
-    "text": "Axis Labels\n\n\nCopy your code for the plot with:\n\nBoth a boxplot and points\nPoints in front of boxplots\n\n\n\n\n\n\nUse labs to do do the following:\n\nCapitalize “species” and “diameter”\nPut “cm” in parentheses on the y-axis\n\n\n\n\n\n\n\nWhat does that graph look like?"
+    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-1",
+    "href": "content/slides_four-player-model.html#unstick-covert-opposition-1",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Covert Opposition",
+    "text": "‘Unstick’ Covert Opposition\n\nOppose   If others aren’t comfortable, you can offer an oppose\n\n\n\n\nFor example:\n\nI’m not sure that collecting new data is feasible; just getting data for one state would take hours and we have ten states in our study."
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#axis-labels-1",
-    "href": "content/slides_data-viz-with-r.html#axis-labels-1",
-    "title": "Data Visualization With R",
-    "section": "Axis Labels",
-    "text": "Axis Labels"
+    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-2",
+    "href": "content/slides_four-player-model.html#unstick-covert-opposition-2",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Covert Opposition",
+    "text": "‘Unstick’ Covert Opposition\n\nBystand   Offer a bystand on the ‘covert’ facet of the opposition\n\n\n\n\n\nFor example:\n\nI want to offer a reflection from another team I was part of. On that team, we kept having meetings where it seemed like everyone was in agreement, but then we would leave, and over and over again there would be little follow through and more than a little grousing. People’s real opinions were only coming out in side conversations outside of the meeting. We lost a lot of time and forward momentum because people didn’t feel like they could air their concerns in the larger group. Do you see that happening here? Does anyone have a suggestion for how to make this a safer space to critically discuss ideas?"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#manual-label-cautionary-note",
-    "href": "content/slides_data-viz-with-r.html#manual-label-cautionary-note",
-    "title": "Data Visualization With R",
-    "section": "Manual Label Cautionary Note",
-    "text": "Manual Label Cautionary Note\n\nIf you mis-apply the labels your plot will still work but will be wrong\n\n\n\n\n\nSame plot but flipped labels and no way to know which is correct!"
+    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-3",
+    "href": "content/slides_four-player-model.html#unstick-covert-opposition-3",
+    "title": "The Four Player Model",
+    "section": "‘Unstick’ Covert Opposition",
+    "text": "‘Unstick’ Covert Opposition\n\nInvite those with more power to follow  or bystand  to open up space for other players to make a move \n\n\n\n\nFor example:\n\nI’m noticing that the younger folks in the room haven’t spoken up much. I know a number of them are using some interesting analytical methods for their dissertation work and I’d like to hear how those tools might be applied to this work"
   },
   {
-    "objectID": "content/slides_data-viz-with-r.html#coloring-geometries",
-    "href": "content/slides_data-viz-with-r.html#coloring-geometries",
-    "title": "Data Visualization With R",
-    "section": "Coloring Geometries",
-    "text": "Coloring Geometries\n\nYou can color geometries by other columns in the data!\n\nYou just need to pass them to the color or fill aesthetics\n\n\n\n\n\n\nExample syntax:\n\n# Make a plot where the color and y-axis are mapped to the same variable\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var, color = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\")\n\n\n\n\n\nColor != Fill\n\nColor = borders / solid points\nFill = interior of shapes / points"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#geometry-color",
-    "href": "content/slides_data-viz-with-r.html#geometry-color",
-    "title": "Data Visualization With R",
-    "section": "Geometry Color",
-    "text": "Geometry Color\n\n\nTake the plot you created during the previous practice:\n\nWhat happens if you map color to species in the aes call at the top?\n\n\n\n\n\n\nChange color to fill. Now what does the plot look like?"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#geometry-color-1",
-    "href": "content/slides_data-viz-with-r.html#geometry-color-1",
-    "title": "Data Visualization With R",
-    "section": "Geometry Color",
-    "text": "Geometry Color\n\n\n\ncolor = species\n\n\n\n\n\n\n\n\n\n\nfill = species"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#geometry-color-2",
-    "href": "content/slides_data-viz-with-r.html#geometry-color-2",
-    "title": "Data Visualization With R",
-    "section": "Geometry Color",
-    "text": "Geometry Color\n\n\nWhat happens if you map species to both color and fill?\n\n\n\n\nTry it and find out!"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#geometry-color-3",
-    "href": "content/slides_data-viz-with-r.html#geometry-color-3",
-    "title": "Data Visualization With R",
-    "section": "Geometry Color",
-    "text": "Geometry Color"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#customizing-colors",
-    "href": "content/slides_data-viz-with-r.html#customizing-colors",
-    "title": "Data Visualization With R",
-    "section": "Customizing Colors",
-    "text": "Customizing Colors"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#finding-fun-colors",
-    "href": "content/slides_data-viz-with-r.html#finding-fun-colors",
-    "title": "Data Visualization With R",
-    "section": "Finding Fun Colors",
-    "text": "Finding Fun Colors\n\nCoolors (coolors.co/palettes/popular)\n\nMany options + search bar to narrow results\n\n\n\n\n\n\nColor Brewer 2.0 (colorbrewer2.org)\n\nFewer options but checkbox for colorblind safe palettes only\n\n\n\n\n\n\n\nColors identified as hexadecimal codes\n\nHexadecimal structure: #RRGGBB"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#hexadecimal-aside",
-    "href": "content/slides_data-viz-with-r.html#hexadecimal-aside",
-    "title": "Data Visualization With R",
-    "section": "Hexadecimal Aside",
-    "text": "Hexadecimal Aside\n\nHexadecimal = 16 digits\n\n0-9 + a-f\n\n\n\n\n\n\nRed/Green/Blue hues can be between 0 and 255\n\n“Colors” are combinations of 0-255 of R/G/B\n\n\n\n\n\n\n\nColor with regular numbers = #RRRGGGBBB\n\nIf using hexadecimals: three fewer numbers to store in a computer\nEach color x 103-106s of pixels would compound “extra” digits’ memory demands"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#manually-setting-colors",
-    "href": "content/slides_data-viz-with-r.html#manually-setting-colors",
-    "title": "Data Visualization With R",
-    "section": "Manually Setting Colors",
-    "text": "Manually Setting Colors\n\nUse scale_fill_manual() or scale_color_manual()\n\nEach has one argument: values\n\n\n\n\n\n\nNeeds a named vector of hexadecimal codes\n\n\nc(\"name 1\" = \"entry 1\", \"name 2\" = \"entry 2\", \"name 3\" = \"entry 3\")\n\n   name 1    name 2    name 3 \n\"entry 1\" \"entry 2\" \"entry 3\" \n\n\n\n\n\n\n\nExample syntax:\n\n# Make a plot where the color and y-axis are mapped to the same variable\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var, color = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\") +\n    # Customize colors\n    scale_color_manual(values = c(\"name 1\" = \"#00FF00\", \"name 2\" = \"#FF0000\", \"name 3\" = \"#0000FF\"))"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#set-colors",
-    "href": "content/slides_data-viz-with-r.html#set-colors",
-    "title": "Data Visualization With R",
-    "section": "Set Colors",
-    "text": "Set Colors\n\n\nTo the graph you made in the previous practice:\n\nMake species fill with custom colors\n\n\n\n\n\nVisit one of the sites I suggested to pick your colors\n\nCoolors (coolors.co/palettes/popular)\nColor Brewer 2.0 (colorbrewer2.org)\n\n\n\n\n\nWhat does that final plot look like?"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#set-colors-1",
-    "href": "content/slides_data-viz-with-r.html#set-colors-1",
-    "title": "Data Visualization With R",
-    "section": "Set Colors",
-    "text": "Set Colors"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#temperature-check-1",
-    "href": "content/slides_data-viz-with-r.html#temperature-check-1",
-    "title": "Data Visualization With R",
-    "section": "Temperature Check",
-    "text": "Temperature Check\nHow are you Feeling?"
-  },
-  {
-    "objectID": "content/slides_data-viz-with-r.html#thanks-questions",
-    "href": "content/slides_data-viz-with-r.html#thanks-questions",
-    "title": "Data Visualization With R",
+    "objectID": "content/slides_four-player-model.html#thanks-questions",
+    "href": "content/slides_four-player-model.html#thanks-questions",
+    "title": "The Four Player Model",
     "section": "Thanks! Questions?",
     "text": "Thanks! Questions?"
-  },
-  {
-    "objectID": "content/r-code.html",
-    "href": "content/r-code.html",
-    "title": "R Code Tutorials",
-    "section": "",
-    "text": "The below tutorials are all focused on neat features of the R programming language. See sub-headings for more specifics!",
-    "crumbs": [
-      "Data Science",
-      "R Code"
-    ]
-  },
-  {
-    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612070656f706c652d70756c6c696e67203e7d7d-class-coercion",
-    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612070656f706c652d70756c6c696e67203e7d7d-class-coercion",
-    "title": "R Code Tutorials",
-    "section": " Class Coercion",
-    "text": "Class Coercion\nThe R programming language is extremely useful for a variety of data science tasks. It–and other object-oriented programming languages–allow storing values in “objects” and then using those objects to re-call and use the values to which they are bound. In order to combine different “types” of values, R has to “coerce” one or both of the values into a shared type (sometimes a.k.a. “class” depending on what you’re working on).\n\nCoercion Rules\nThe order of this coercion is logical  integer  double  character. Logicals are the most specific type of atomic vector and the order proceeds to characters which are the most general type. It might be helpful to consider some examples. Let’s begin by making one object for each atomic type (identified above).\n\nLogicalIntegerDoubleCharacter\n\n\n\nmy_logi &lt;- c(TRUE, FALSE)\ntypeof(x = my_logi)\n\n[1] \"logical\"\n\n\n\n\n\n1my_int &lt;- c(4L, 5L, 6L)\ntypeof(x = my_int)\n\n\n1\n\nThe L at the end is for “length” and ensures that number is type\n\n\n\n\n[1] \"integer\"\n\n\n\n\n\n2my_doub &lt;- c(3.14, 77.0, 20)\ntypeof(x = my_doub)\n\n\n2\n\nEven though “20” looks like an integer, R will consider it a double without the trailing L\n\n\n\n\n[1] \"double\"\n\n\n\n\n\nmy_char &lt;- c(\"a\", \"b\", \"c\")\ntypeof(x = my_char)\n\n[1] \"character\"\n\n\n\n\n\nNow that we have those, let’s combine them in sequence so we can see the coercion rules in action!\n\nLogical + IntegerInteger + DoubleDouble + Character\n\n\n\nmy_logi.int &lt;- c(my_logi, my_int)\nmy_logi.int\n\n[1] 1 0 4 5 6\n\ntypeof(x = my_logi.int)\n\n[1] \"integer\"\n\n\n\n\n\nmy_int.doub &lt;- c(my_int, my_doub)\nmy_int.doub\n\n[1]  4.00  5.00  6.00  3.14 77.00 20.00\n\ntypeof(x = my_int.doub)\n\n[1] \"double\"\n\n\n\n\n\nmy_doub.char &lt;- c(my_doub, my_char)\nmy_doub.char\n\n[1] \"3.14\" \"77\"   \"20\"   \"a\"    \"b\"    \"c\"   \n\ntypeof(x = my_doub.char)\n\n[1] \"character\"\n\n\n\n\n\n\n\nOther Coercion Variants\nYou may have noticed that the above examples are missing some classes of object with which you may work regularly. These were absent from the above examples because the first component of this tip is restricted only to “type” coercion while you may be thinking of “class” coercion. See below for some examples that may address what felt missing above.\n\nNumeric CoercionFactor CoercionDate CoercionDate-Time Coercion\n\n\n“Numeric” values are technically inclusive of both integers and doubles. The reason to avoid that phrasing earlier was just to be more precise about the coercion rules between integers and doubles.\n\n\nFactors are a special case of an integer. This does mean that coercing a factor can have surprising results in some cases.\n\n# Make our character object into a factor\nmy_fact &lt;- as.factor(x = my_char)\nmy_fact\n\n[1] a b c\nLevels: a b c\n\n\n\n# Check the type & class\ntypeof(x = my_fact)\n\n[1] \"integer\"\n\nclass(x = my_fact)\n\n[1] \"factor\"\n\n\n\n# Coerce it by combining with a double\nmy_doub.fact &lt;- c(my_doub, my_fact)\n3my_doub.fact\ntypeof(x = my_doub.fact)\n\n\n3\n\nBecause doubles “win” coercion against integers, our a, b, and c become 1.00, 2.00, and 3.00 respectively!\n\n\n\n\n[1]  3.14 77.00 20.00  1.00  2.00  3.00\n[1] \"double\"\n\n\n\n\nDates are a special case of a double. They represent the number of days since January 1st, 1970. Like factors, this means that coercion can behave in a way that surprises you.\n\n# Make a date\nmy_date &lt;- as.Date(x = \"2024-10-13\")\n\n# Check the type & class\ntypeof(x = my_date)\n\n[1] \"double\"\n\nclass(x = my_date)\n\n[1] \"Date\"\n\n# Coerce it by combining with a character\nmy_char.date &lt;- c(my_char, my_date)\nmy_char.date\n\n[1] \"a\"     \"b\"     \"c\"     \"20009\"\n\ntypeof(x = my_char.date)\n\n[1] \"character\"\n\n\n\n\nDate-times are a special case of a double. They represent the number of seconds since January 1st, 1970. Just like dates, this can make coercion surprising here as well.\n\n# Make a datetime\nmy_datetime &lt;- as.POSIXct(\"2024-10-13 23:00\", tz = \"UTC\")\n\n# Check the type & class\ntypeof(x = my_datetime)\n\n[1] \"double\"\n\nclass(x = my_datetime)\n\n[1] \"POSIXct\" \"POSIXt\" \n\n# Coerce it by combining with a character\nmy_char.datetime &lt;- c(my_char, my_datetime)\nmy_char.datetime\n\n[1] \"a\"          \"b\"          \"c\"          \"1728860400\"\n\ntypeof(x = my_char.datetime)\n\n[1] \"character\"",
-    "crumbs": [
-      "Data Science",
-      "R Code"
-    ]
-  },
-  {
-    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612066696c652d636972636c652d6578636c616d6174696f6e203e7d7d-signaling-conditions",
-    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612066696c652d636972636c652d6578636c616d6174696f6e203e7d7d-signaling-conditions",
-    "title": "R Code Tutorials",
-    "section": " Signaling Conditions",
-    "text": "Signaling Conditions\nMany programming languages rely on being able to signal “conditions” when code doesn’t work as intended. These conditions range from effectively ‘for your information’ notes all the way to full-blown errors. See the tabs below for the three most common conditions in R\n\nMessageWarningError\n\n\nMessages indicate that an action has been taken on the user’s behalf but not necessarily a problem. These can be useful to explicitly inform a user about an assumed default value or–for code that iterates for a long time–reassure users that the function is still working.\n\nmessage(\"Pssst\")\n\nPssst\n\n\n\n\nWarnings indicate that something has gone wrong but the function could at least partially recover. These can be useful when some facet of a user’s input is incorrect but the code can still complete. I often uses warnings in my custom functions that have at least one argument that expects a logical (i.e., T or F). If the user supplies anything other than a logical, I return a warning and coerce that argument to whatever default logical I originally defined.\n\nwarning(\"Oops\")\n\nWarning: Oops\n\n\n\n\nErrors indicate that that the function cannot continue and execution must stop. Including custom input checks with informative messages in an important facet of package development! And in non-function code, error messages are your first indicating that something is not working as it should.\n\nstop(\"Oh no\")\n1#&gt; Error: Oh no\n\n\n1\n\nI included what this looks like as a commented-out line because otherwise the website can’t render this page.",
-    "crumbs": [
-      "Data Science",
-      "R Code"
-    ]
-  },
-  {
-    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120726570656174203e7d7d-looping-across-integers",
-    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120726570656174203e7d7d-looping-across-integers",
-    "title": "R Code Tutorials",
-    "section": " Looping Across Integers",
-    "text": "Looping Across Integers\nWhen iterating a given operation it is common to loop across some integer. For example, maybe you’re looping across a list and want to use the numeric position of each element of the list. Typically, this is accomplished like so:\n\n# Define vector\nmy_vec &lt;- c(\"a\", \"b\", \"c\")\n\n# Loop across it\nfor(k in 1:length(my_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", my_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\nProcessing a\nProcessing b\nProcessing c\n\n\nThis works in this case but if the vector of values has no elements, the loop will behave unexpectedly. This is because 1:length of an empty vector returns 1 and 0! Let’s demonstrate this here:\n\n# Make an empty vector\nempty_vec &lt;- c()\n\n# Loop across it\nfor(k in 1:length(empty_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", empty_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\nProcessing \nProcessing \n\n# Demonstrate how the loop interpreted the `1:length` bit\n1:length(empty_vec)\n\n[1] 1 0\n\n\nSee how the loop still appears to work but isn’t returning values that might be expected? This can be especially challenging to debug with a more complex (i.e., more realistic) loop. However, we can reformat the first part of the loop to use seq_along instead of 1:length. The loop will still not work but it will be more clear that the issue is with your initial vector of inputs.\n\n# Loop across the empty vector\n1for(k in seq_along(empty_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", empty_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\n# Demonstrate how the loop interpreted the `seq_along` bit\nseq_along(empty_vec)\n\n\n1\n\nTechnically, seq_along has an along.with argument but for conciseness I’ve let it be implicit in this demo\n\n\n\n\ninteger(0)",
-    "crumbs": [
-      "Data Science",
-      "R Code"
-    ]
-  },
-  {
-    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612068616e64732d686f6c64696e672d636972636c65203e7d7d-selecting-elements",
-    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612068616e64732d686f6c64696e672d636972636c65203e7d7d-selecting-elements",
-    "title": "R Code Tutorials",
-    "section": " Selecting Elements",
-    "text": "Selecting Elements\n\n[, [[, and $\nIn R, there are three primary methods of selecting elements in an object – [, [[, and $. However, many R users don’t actually know how the three methods differ from one another. The following attempts to clarify this! Let’s start with a multi-element list and then check out an example of each.\n\n# Make a 3-element list\nmy_list &lt;- list(\"a\" = 1:3, \"b\" = \"hello\", \"c\" = 7:9)\n\n\nSingle Bracket - [Double Brackets - [[Dollar Sign - $\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x[1] grabs the whole first train car. This means that the extracted bit is still the same type of data as the original object; in this case that means we still have a list, just this time it has only a single element.\n\n# Select with position\nmy_list[1]\n\n$a\n[1] 1 2 3\n\n\nUsing either element position or element name (if there is one) is supported.\n\n# Select with name\nmy_list[\"c\"]\n\n$c\n[1] 7 8 9\n\n\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x[[1]] grabs the contents of the whole first train car. This means that the type of data changes to whatever is stored in that element. In this case that means we now have a vector.\n\nmy_list[[1]]\n\n[1] 1 2 3\n\n\nAgain, both element position and element name (if there is one) are supported.\n\nmy_list[[\"c\"]]\n\n[1] 7 8 9\n\n\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x$name also grabs the contents of the whole first train car. x$name is shorthand for x[[\"name\"]]! However, only the element name is supported when using this method for selecting an element.\n\nmy_list$a\n\n[1] 1 2 3\n\n\n\n\n\n\n\n[[ versus $\nThe above examples show how [[ and $ function similarly but there is an important caveat to this! If name is an object containing one of the names in x, then the two methods differ. x[[name]] will get the entity that matches the value of name while x$name will get an entity that is itself named name. See an example below:\n\n# Make a new list\nmy_list2 &lt;- list(\"d\" = 4, \"e\" = 5, \"f\" = 6)\n\n# Make an object containing the name we want\nwanted_bit &lt;- \"e\"\n\n# Select it with double brackets\n1my_list2[[wanted_bit]]\n\n\n1\n\nwanted_bit is interpreted as \"e\" because that is the value bound to that object.\n\n\n\n\n[1] 5\n\n\n\n# Select it with a dollar sign\n2my_list2$wanted_bit\n\n\n2\n\nThis returns NULL because \"wanted_bit\" is not the name of any element of this list.\n\n\n\n\nNULL",
-    "crumbs": [
-      "Data Science",
-      "R Code"
-    ]
-  },
-  {
-    "objectID": "content/ai.html",
-    "href": "content/ai.html",
-    "title": "Artificial Intelligence",
-    "section": "",
-    "text": "Many unresolved questions about the legal, ethical, technical, and practical dimensions of generative Artificial Intelligence (“genAI”) tools exist and easy answers seem unlikely to arise at this point. Regardless, these questions–I think–should affect how we individually decide to use genAI in our work or personal lives; for a number of these reasons, I don’t use any genAI tools, and if you choose to work with me, you can count on the work I create being the product of the experience and instincts I’ve honed over my career thus far.\nI’m not creating this page to shame anyone but rather to collate some useful resources on this topic and serve as food for thought when you consider whether and how to use these tools yourself.\n\n\nStudies on how AI use affects brain activity and critical thinking skills are beginning to be conducted and published. Using generative AI tools leads to a reduction of critical thinking skills, memory, and neural connections in the brain (Kosmyna et al. 2025). Frequent AI use has been found to negatively relate to critical thinking ability in adults aged 17-45 (Gerlich 2025). The negative effect was strongest for the youngest age group of that study: 17-25 year olds (Gerlich 2025). In work contexts, participants reported that they did less critical thinking the more that they trusted genAI outputs (Lee et al. 2025).\n\n\n\nCorporations develop and own generative AI engines but legal safeguards protecting customers–or people in general–are still in their infancy (Yakimova and Ojamo 2022). In 2022, Google fought a 13-month legal battle (Rogoway 2022) to avoid disclosing that they were using 25 percent of the town’s drinking water in The Dalles, Oregon (Osaka 2023).\n\n\n\nUsing AI directly and substantively contributes to climate change (UN Environment Programme 2024).\nAI Queries – A ChatGPT query uses about 5 times the energy of an equivalent web search (Zewe 2025). A 100-word email written by ChatGPT (GPT-4) uses 519 mL (17.6 oz) of water–about equivalent to a single-use water bottle (Verma and Tan 2024).\nData Centers – Data centers use 10-50 times the energy used by a commercial office building of the same size (Energy 2026). The electricity used to power the data centers is still largely powered by burning fossil fuels. Data centers tend to be built in places where the cost of land is cheap, and water is often scarce in such places (Osaka 2023). Large data centers may use 1-5 million gallons of water a day, comparable to the daily water usage of a town of 10-50,000 people (Osaka 2023). An average Google data center in 2022, for example, used 450,000 gallons of water each day (Hölzle 2022). In 2018, United States data centers used just under 136 billion gallons of water (Siddik et al. 2021).\n\n\n\nIf the information going in is inaccurate, biased, fabricated, etc., the product will be inaccurate, biased, or fabricated. AI suffers from a range of biases (Nazer et al. 2023). GenAI used in hiring decisions is particularly problematic as it reflects the biases built into current hiring pools and industry demographics. Amazon had to scrap its AI-hiring tool after finding it penalized resumes including the word “women” (Dastin 2018). A genAI-based speech recognition system used by HireVue to make hiring decisions was found to disadvantage deaf and non-white applicants (Stein and Carrick 2025).\n\n\n\nPeoples’ writing, art, code, analyses, data, etc. are fed into the system without consent, attribution, or compensation (Appel et al. 2023). GitHub itself acknowledges that the “model that powers Copilot is trained on a broad collection of publicly accessible code, which may include copyrighted code” (GitHub 2026). This is–in my opinion–problematic in and of itself but is worsened by the use of genAI tools to displace the creators whose outputs were used to train the models!\n\n\n\nAnecdotally, many colleagues of mine (who are almost exclusively working data scientists or academics) have commented on how genAI “hallucinations” (i.e., entirely fake, incorrect, or otherwise unreliable outputs) are common–even under the most recent versions of the more popular LLMs (e.g., GitHub Copilot, ChatGPT, Claude, Gemini).\nThis unreliability means that all genAI-produced outputs need to be carefully vetted (which I support!) but also means that the efficiency gains of using AI may be less than they are purported to be by AI proponents. One colleague expressed to me that it takes them as long to double-check the code outputs of genAI than it would to just write the code themselves from the start.",
-    "crumbs": [
-      "Other",
-      "Artificial Intelligence"
-    ]
-  },
-  {
-    "objectID": "content/ai.html#cautionary-notes-on-generative-ai",
-    "href": "content/ai.html#cautionary-notes-on-generative-ai",
-    "title": "Artificial Intelligence",
-    "section": "",
-    "text": "Many unresolved questions about the legal, ethical, technical, and practical dimensions of generative Artificial Intelligence (“genAI”) tools exist and easy answers seem unlikely to arise at this point. Regardless, these questions–I think–should affect how we individually decide to use genAI in our work or personal lives; for a number of these reasons, I don’t use any genAI tools, and if you choose to work with me, you can count on the work I create being the product of the experience and instincts I’ve honed over my career thus far.\nI’m not creating this page to shame anyone but rather to collate some useful resources on this topic and serve as food for thought when you consider whether and how to use these tools yourself.\n\n\nStudies on how AI use affects brain activity and critical thinking skills are beginning to be conducted and published. Using generative AI tools leads to a reduction of critical thinking skills, memory, and neural connections in the brain (Kosmyna et al. 2025). Frequent AI use has been found to negatively relate to critical thinking ability in adults aged 17-45 (Gerlich 2025). The negative effect was strongest for the youngest age group of that study: 17-25 year olds (Gerlich 2025). In work contexts, participants reported that they did less critical thinking the more that they trusted genAI outputs (Lee et al. 2025).\n\n\n\nCorporations develop and own generative AI engines but legal safeguards protecting customers–or people in general–are still in their infancy (Yakimova and Ojamo 2022). In 2022, Google fought a 13-month legal battle (Rogoway 2022) to avoid disclosing that they were using 25 percent of the town’s drinking water in The Dalles, Oregon (Osaka 2023).\n\n\n\nUsing AI directly and substantively contributes to climate change (UN Environment Programme 2024).\nAI Queries – A ChatGPT query uses about 5 times the energy of an equivalent web search (Zewe 2025). A 100-word email written by ChatGPT (GPT-4) uses 519 mL (17.6 oz) of water–about equivalent to a single-use water bottle (Verma and Tan 2024).\nData Centers – Data centers use 10-50 times the energy used by a commercial office building of the same size (Energy 2026). The electricity used to power the data centers is still largely powered by burning fossil fuels. Data centers tend to be built in places where the cost of land is cheap, and water is often scarce in such places (Osaka 2023). Large data centers may use 1-5 million gallons of water a day, comparable to the daily water usage of a town of 10-50,000 people (Osaka 2023). An average Google data center in 2022, for example, used 450,000 gallons of water each day (Hölzle 2022). In 2018, United States data centers used just under 136 billion gallons of water (Siddik et al. 2021).\n\n\n\nIf the information going in is inaccurate, biased, fabricated, etc., the product will be inaccurate, biased, or fabricated. AI suffers from a range of biases (Nazer et al. 2023). GenAI used in hiring decisions is particularly problematic as it reflects the biases built into current hiring pools and industry demographics. Amazon had to scrap its AI-hiring tool after finding it penalized resumes including the word “women” (Dastin 2018). A genAI-based speech recognition system used by HireVue to make hiring decisions was found to disadvantage deaf and non-white applicants (Stein and Carrick 2025).\n\n\n\nPeoples’ writing, art, code, analyses, data, etc. are fed into the system without consent, attribution, or compensation (Appel et al. 2023). GitHub itself acknowledges that the “model that powers Copilot is trained on a broad collection of publicly accessible code, which may include copyrighted code” (GitHub 2026). This is–in my opinion–problematic in and of itself but is worsened by the use of genAI tools to displace the creators whose outputs were used to train the models!\n\n\n\nAnecdotally, many colleagues of mine (who are almost exclusively working data scientists or academics) have commented on how genAI “hallucinations” (i.e., entirely fake, incorrect, or otherwise unreliable outputs) are common–even under the most recent versions of the more popular LLMs (e.g., GitHub Copilot, ChatGPT, Claude, Gemini).\nThis unreliability means that all genAI-produced outputs need to be carefully vetted (which I support!) but also means that the efficiency gains of using AI may be less than they are purported to be by AI proponents. One colleague expressed to me that it takes them as long to double-check the code outputs of genAI than it would to just write the code themselves from the start.",
-    "crumbs": [
-      "Other",
-      "Artificial Intelligence"
-    ]
-  },
-  {
-    "objectID": "content/facilitation.html",
-    "href": "content/facilitation.html",
-    "title": "Inclusive Facilitation Tutorials",
-    "section": "",
-    "text": "The below tutorials are all focused on facilitation and team science topics. See sub-headings for more specifics!",
-    "crumbs": [
-      "Team Science",
-      "Facilitation"
-    ]
-  },
-  {
-    "objectID": "content/facilitation.html#david-kantors-four-player-model",
-    "href": "content/facilitation.html#david-kantors-four-player-model",
-    "title": "Inclusive Facilitation Tutorials",
-    "section": "David Kantor’s Four Player Model",
-    "text": "David Kantor’s Four Player Model\nThis slide deck includes:\n\nBrief background on the four player model\nExplanation of major components\nIdentification of some “stuck” communication patterns and suggestions for how to resolve them\n\nFour Player Model Slides –  Full Screen",
-    "crumbs": [
-      "Team Science",
-      "Facilitation"
-    ]
   },
   {
     "objectID": "content/slides_data-viz-basics.html#a-guide-to-your-process",
@@ -962,281 +609,611 @@
     "text": "More About Me\n\n\n\nProfessional Portfolio:  github.com/njlyon0\n\n\n\n\nPersonal Website:  njlyon0.github.io"
   },
   {
-    "objectID": "content/slides_four-player-model.html#outline",
-    "href": "content/slides_four-player-model.html#outline",
-    "title": "The Four Player Model",
-    "section": "Outline",
-    "text": "Outline\n\n\nBackground\nModel Overview\nStuck Communication Patterns"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#background-1",
-    "href": "content/slides_four-player-model.html#background-1",
-    "title": "The Four Player Model",
-    "section": "Background",
-    "text": "Background\n\nDesigned by David Kantor\n\n\n\n\n\nDiagnoses & helps resolve “stuck” communication\n\n\n\n\n\n\nBased on 30+ years of research on groups"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication",
-    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication",
-    "title": "The Four Player Model",
-    "section": "Four Actions of Effective Communication",
-    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-1",
-    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-1",
-    "title": "The Four Player Model",
-    "section": "Four Actions of Effective Communication",
-    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-2",
-    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-2",
-    "title": "The Four Player Model",
-    "section": "Four Actions of Effective Communication",
-    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-3",
-    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-3",
-    "title": "The Four Player Model",
-    "section": "Four Actions of Effective Communication",
-    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information\n\nOppose  - Challenge or disagree with an idea, action, or suggested direction"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#four-actions-of-effective-communication-4",
-    "href": "content/slides_four-player-model.html#four-actions-of-effective-communication-4",
-    "title": "The Four Player Model",
-    "section": "Four Actions of Effective Communication",
-    "text": "Four Actions of Effective Communication\n\nThe model identifies four actions of effective communication:\n\n\n\nMove  - Initiate an idea, action, or direction for conversation\nFollow  - Continue the direction or flow of the conversation\n\nEither by agreeing or asking for more information\n\nOppose  - Challenge or disagree with an idea, action, or suggested direction\nBystand  - Add a neutral perspective\n\nArticulate what’s happening in a conversation"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#the-model",
-    "href": "content/slides_four-player-model.html#the-model",
-    "title": "The Four Player Model",
-    "section": "The Model",
-    "text": "The Model"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#group-conversations",
-    "href": "content/slides_four-player-model.html#group-conversations",
-    "title": "The Four Player Model",
-    "section": "Group Conversations",
-    "text": "Group Conversations\n\nEach action in a discussion can be coded into this model\n\nMost of us default to one we’re comfortable with\n\n\n\n\n\n\nEffective conversations require listening & all four modes\n\n\n\n\n\n\nThere are common “stuck” patterns when not doing this"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#stuck---serial-moves",
-    "href": "content/slides_four-player-model.html#stuck---serial-moves",
-    "title": "The Four Player Model",
-    "section": "Stuck - Serial Moves",
-    "text": "Stuck - Serial Moves\n\n\n\n\nLots of idea generation\n\n\n\n\nMay feel like a barrage\n\n\n\n\nNo clear thread, decision, or follow through"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-serial-moves",
-    "href": "content/slides_four-player-model.html#unstick-serial-moves",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Serial Moves",
-    "text": "‘Unstick’ Serial Moves\n\nFollow   Give momentum to a particular move\n\n\n\n\nFor example:\n\nCan we go back to the idea that Jose put on the table? That felt like a topic that could really use our attention. Shall we focus there?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-serial-moves-1",
-    "href": "content/slides_four-player-model.html#unstick-serial-moves-1",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Serial Moves",
-    "text": "‘Unstick’ Serial Moves\n\nOppose   Offer an effective oppose to a move\n\n\n\n\nFor example:\n\nWe’ve heard a lot of different ideas. I’d like to focus on the one Amelia laid out. I’m interested in the research question, but I don’t think machine learning is going to be the most productive approach. Can we dig in to this one?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-serial-moves-2",
-    "href": "content/slides_four-player-model.html#unstick-serial-moves-2",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Serial Moves",
-    "text": "‘Unstick’ Serial Moves\n\nBystand   Bring awareness to and disrupt the dynamic\n\n\n\n\nFor example:\n\nHey gang, we’re 20 minutes into our call and we’ve put a lot of different topics on the table. Where do we want to focus ourselves so we can walk away with some clear next steps?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#stuck---polite-discussion",
-    "href": "content/slides_four-player-model.html#stuck---polite-discussion",
-    "title": "The Four Player Model",
-    "section": "Stuck - Polite Discussion",
-    "text": "Stuck - Polite Discussion\n\n\n\n\nMoves are followed with little discussion or resistance\n\n\n\n\nA.k.a. “Courteous Compliance”"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-polite-discussion",
-    "href": "content/slides_four-player-model.html#unstick-polite-discussion",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Polite Discussion",
-    "text": "‘Unstick’ Polite Discussion\n\nOppose   Prompt an effective oppose\n\n\n\n\nFor example:\n\nWho sees it differently?\n\n\nWhat’s at risk here?\n\n\nWhat other angles should we consider?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-polite-discussion-1",
-    "href": "content/slides_four-player-model.html#unstick-polite-discussion-1",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Polite Discussion",
-    "text": "‘Unstick’ Polite Discussion\n\nBystand   Invite a bystand\n\n\n\n\nFor example:\n\nWhere is the group right now?\n\n\nWhat are you noticing?\n\n\nIs there an elephant in the room that needs to be named?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#stuck---debate",
-    "href": "content/slides_four-player-model.html#stuck---debate",
-    "title": "The Four Player Model",
-    "section": "Stuck - Debate",
-    "text": "Stuck - Debate\n\n\n\n\nIndividuals are locked in a back and forth\n\nMay be just two people involved\n\n\n\n\n\nEach move is met with resistance / opposition"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-debate",
-    "href": "content/slides_four-player-model.html#unstick-debate",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Debate",
-    "text": "‘Unstick’ Debate\n\nFollow   Invite a follow on one of the moves\n\n\n\n\nFor example:\n\nWhat do you like about the proposal on the table?\n\n\nWhat do you agree with that we could build upon?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-debate-1",
-    "href": "content/slides_four-player-model.html#unstick-debate-1",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Debate",
-    "text": "‘Unstick’ Debate\n\nOppose   Coach for a more effective oppose\n\n\n\n\nFor example:\n\nWhat elements of this do you agree with–or at least 2% agree with?\n\n\nIn your opinion, what would need to be changed to make this work?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-debate-2",
-    "href": "content/slides_four-player-model.html#unstick-debate-2",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Debate",
-    "text": "‘Unstick’ Debate\n\nBystand   - Invite a bystand from someone less involved in the point-counterpoint\n\n\n\n\nFor example:\n\nIn addition to the two viewpoints on the table, I’d love to hear from some other perspectives.\n\n\nWhat are you noticing?\n\n\nWhat might we be missing?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#stuck---covert-opposition",
-    "href": "content/slides_four-player-model.html#stuck---covert-opposition",
-    "title": "The Four Player Model",
-    "section": "Stuck - Covert Opposition",
-    "text": "Stuck - Covert Opposition\n\n\n\n\n\nConversation appears harmonious but people have unspoken reservations\n\n\n\n\nOpposition tends to be expressed outside of the conversation\n\nOr harbored as resentment\n\n\n\n\n\nUneven power dynamics are often behind this pattern\n\nGroup members defer to those with more power or seniority"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition",
-    "href": "content/slides_four-player-model.html#unstick-covert-opposition",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Covert Opposition",
-    "text": "‘Unstick’ Covert Opposition\n\nOppose   Prompt a transparent oppose\n\n\n\n\nFor example:\n\nWho sees it differently?\n\n\nWhat’s at risk here?\n\n\nAre there some cons to the proposed idea?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-1",
-    "href": "content/slides_four-player-model.html#unstick-covert-opposition-1",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Covert Opposition",
-    "text": "‘Unstick’ Covert Opposition\n\nOppose   If others aren’t comfortable, you can offer an oppose\n\n\n\n\nFor example:\n\nI’m not sure that collecting new data is feasible; just getting data for one state would take hours and we have ten states in our study."
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-2",
-    "href": "content/slides_four-player-model.html#unstick-covert-opposition-2",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Covert Opposition",
-    "text": "‘Unstick’ Covert Opposition\n\nBystand   Offer a bystand on the ‘covert’ facet of the opposition\n\n\n\n\n\nFor example:\n\nI want to offer a reflection from another team I was part of. On that team, we kept having meetings where it seemed like everyone was in agreement, but then we would leave, and over and over again there would be little follow through and more than a little grousing. People’s real opinions were only coming out in side conversations outside of the meeting. We lost a lot of time and forward momentum because people didn’t feel like they could air their concerns in the larger group. Do you see that happening here? Does anyone have a suggestion for how to make this a safer space to critically discuss ideas?"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#unstick-covert-opposition-3",
-    "href": "content/slides_four-player-model.html#unstick-covert-opposition-3",
-    "title": "The Four Player Model",
-    "section": "‘Unstick’ Covert Opposition",
-    "text": "‘Unstick’ Covert Opposition\n\nInvite those with more power to follow  or bystand  to open up space for other players to make a move \n\n\n\n\nFor example:\n\nI’m noticing that the younger folks in the room haven’t spoken up much. I know a number of them are using some interesting analytical methods for their dissertation work and I’d like to hear how those tools might be applied to this work"
-  },
-  {
-    "objectID": "content/slides_four-player-model.html#thanks-questions",
-    "href": "content/slides_four-player-model.html#thanks-questions",
-    "title": "The Four Player Model",
-    "section": "Thanks! Questions?",
-    "text": "Thanks! Questions?"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#prepare",
-    "href": "content/slides_random-forest.html#prepare",
-    "title": "Random Forest in R",
-    "section": "Prepare",
-    "text": "Prepare\n\nFirst, you’ll need to install and load a few  R packages\n\nWhile not technically necessary, the librarian package makes library management much simpler\n\n\n\n\n\n# Install librarian (if you need to)\n# install.packages(\"librarian\")\n\n# Install (if not already present) and load needed libraries\nlibrarian::shelf(tidyverse, randomForest, permimp, vegan)\n\n\nThe downloaded binary packages are in\n    /var/folders/9m/7tv5z0_j2q34mnkv7907vm540000gn/T//Rtmp60b1XC/downloaded_packages"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#lichen-data",
-    "href": "content/slides_random-forest.html#lichen-data",
-    "title": "Random Forest in R",
-    "section": "Lichen Data",
-    "text": "Lichen Data\n\nThe vegan package includes some lichen community composition data we can use for exploratory purposes\n\n\n\n\nWe’ll begin by loading that data (with some minor wrangling)\n\n\n# Load vegan's lichen dataset & associated chemistry dataset\nutils::data(\"varespec\", package = 'vegan')\nutils::data(\"varechem\", package = 'vegan')\n\n# Get one lichen species' cover information separate\nlichen_sp &lt;- dplyr::select(varespec, Callvulg)\n\n# Attach the single species to the chemistry data\nlichen_df &lt;- cbind(lichen_sp, varechem)"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#data-structure",
-    "href": "content/slides_random-forest.html#data-structure",
-    "title": "Random Forest in R",
-    "section": "Data Structure",
-    "text": "Data Structure\n\nThis data object now has the following structure:\n\n\n# Check lichen data structure\nstr(lichen_df)\n\n'data.frame':   24 obs. of  15 variables:\n $ Callvulg: num  0.55 0.67 0.1 0 0 ...\n $ N       : num  19.8 13.4 20.2 20.6 23.8 22.8 26.6 24.2 29.8 28.1 ...\n $ P       : num  42.1 39.1 67.7 60.8 54.5 40.9 36.7 31 73.5 40.5 ...\n $ K       : num  140 167 207 234 181 ...\n $ Ca      : num  519 357 973 834 777 ...\n $ Mg      : num  90 70.7 209.1 127.2 125.8 ...\n $ S       : num  32.3 35.2 58.1 40.7 39.5 40.8 33.8 27.1 42.5 60.2 ...\n $ Al      : num  39 88.1 138 15.4 24.2 ...\n $ Fe      : num  40.9 39 35.4 4.4 3 ...\n $ Mn      : num  58.1 52.4 32.1 132 50.1 ...\n $ Zn      : num  4.5 5.4 16.8 10.7 6.6 9.1 7.4 5.2 9.3 9.1 ...\n $ Mo      : num  0.3 0.3 0.8 0.2 0.3 0.4 0.3 0.3 0.3 0.5 ...\n $ Baresoil: num  43.9 23.6 21.2 18.7 46 40.5 23 29.8 17.6 29.9 ...\n $ Humdepth: num  2.2 2.2 2 2.9 3 3.8 2.8 2 3 2.2 ...\n $ pH      : num  2.7 2.8 3 2.8 2.7 2.7 2.8 2.8 2.8 2.8 ..."
-  },
-  {
-    "objectID": "content/slides_random-forest.html#random-forest",
-    "href": "content/slides_random-forest.html#random-forest",
-    "title": "Random Forest in R",
-    "section": "Random Forest",
-    "text": "Random Forest\n\nRun the random forest with the function and package of the same name\n\n\n# Actually do the random forest\nlich_rf &lt;- randomForest::randomForest(Callvulg ~ ., data = lichen_df, \n                                      ntree = 1000, mtry = 2, \n                                      na.action = na.omit,\n                                      keep.forest = T, keep.inbag = T)\n\n\n\n\nQuick argument explanation\n\n‘Y ~ .’ format of model means all other columns are (potential) predictors\nntree is the number of trees in the forest\nmtry is the number of variables per node in the tree"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#variable-importance-plot",
-    "href": "content/slides_random-forest.html#variable-importance-plot",
-    "title": "Random Forest in R",
-    "section": "Variable Importance Plot",
-    "text": "Variable Importance Plot\n\nWe can now generate a variable importance plot based on that random forest\n\n\n# Create variable importance plot\nrandomForest::varImpPlot(x = lich_rf, sort = T,\n                         n.var = (ncol(lichen_df) - 1),\n                         main = \"Variable Importance\")"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#conditional-permutation-importance-cpi",
-    "href": "content/slides_random-forest.html#conditional-permutation-importance-cpi",
-    "title": "Random Forest in R",
-    "section": "Conditional Permutation Importance (CPI)",
-    "text": "Conditional Permutation Importance (CPI)\n\nWe can use that random forest to perform conditional permutation\n\n\n# Implement conditional permutation\nhigh_thresh &lt;- permimp::permimp(object = lich_rf, conditional = T,\n                                # Note the threshold is set to 0.95\n                               threshold = 0.95, do_check = F, progressBar = F)\n\n# Make CPI plot\nplot(high_thresh, type = \"box\", horizontal = T)"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#cpi---thresholds",
-    "href": "content/slides_random-forest.html#cpi---thresholds",
-    "title": "Random Forest in R",
-    "section": "CPI - Thresholds",
-    "text": "CPI - Thresholds\n\nAs you might imagine, the threshold you pick can have a dramatic effect!\n\n\n# Implement conditional permutation\nlow_thresh &lt;- permimp::permimp(object = lich_rf, conditional = T,\n                               # Note the lower threshold\n                               threshold = 0.50, do_check = F, progressBar = F)\n\n# Make CPI plot\nplot(low_thresh, type = \"box\", horizontal = T)"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#exploratory-plotting",
-    "href": "content/slides_random-forest.html#exploratory-plotting",
-    "title": "Random Forest in R",
-    "section": "Exploratory Plotting",
-    "text": "Exploratory Plotting\n\nLet’s graph the response against the four ‘most important’ variables\n\nThis part is just for fun!"
-  },
-  {
-    "objectID": "content/slides_random-forest.html#thanks-questions",
-    "href": "content/slides_random-forest.html#thanks-questions",
-    "title": "Random Forest in R",
-    "section": "Thanks! Questions?",
-    "text": "Thanks! Questions?"
-  },
-  {
-    "objectID": "content/statistics.html",
-    "href": "content/statistics.html",
-    "title": "Statistics Tutorials",
+    "objectID": "content/git-cli.html",
+    "href": "content/git-cli.html",
+    "title": "Git Command Line Snippets",
     "section": "",
-    "text": "The below tutorials are all focused on statistics. See sub-headings for more specifics!",
+    "text": "There are a few Git operations I need infrequently enough that I haven’t committed them to memory but would like an easy place to quickly reference as needed. Each tab below separates Git commands useful in different circumstances. Note that the tab order–and content within each tab–is ordered based on how often I need to refer to these snippets so I hope that doesn’t diminish their usefulness to you.\n\nRemote RepositoryBranchesLocal RepositoryServer\n\n\n\nFailed Push/Sync Due to Too Much Data\nIf you commit too much data on your local repository, your push/sync to GitHub will fail. You can force your machine to allow a larger amount of data in a single push/sync if need be. Ideally, you’d avoid committing too much data at once but this solve works if you forget.\nAllow a single push/sync to include more/larger files  git config http.postBuffer 524288000\n\n\nChanged Remote Name\nIf you change your GitHub repository’s name after cloning it, you may get a warning in your IDE that your ‘remote has moved to a new location’. Many IDEs are savvy enough for this not to cause a real error but it’s good practice to tweak things so that the only warnings you get are the ones to which you want to pay attention.\nUpdate existing local repository with new remote URL:  git remote set-url origin {new URL}\n\n\n\n\nBranch Housekeeping\nOnce you are done working in a branch (i.e., have merged it with ‘main’), there are a few good houskeeping steps to follow:\n\nIn your IDE, switch back to ‘main’ and pull/sync\nDelete the branch in your remote repository\nDelete the branch in your local repository\n\ngit branch -d {branch name}\n\nUpdate your local repository’s list of the branches it thinks are in your remote repository\n\ngit remote update origin --prune\n\n\n\n\n\n\nCheck Current Settings\nIt can be helpful to see what your current Git settings are. Fortunately, there’s an easy way to check your global Git settings on your machine.\nList Git information on your computer  git config --global --list\n\n\n\n\nCredential Caching\nOn some remote servers (e.g., those used by NCEAS), you must specify how long you want your credentials to be “cached” (i.e., remembered). It is a pain if you forget to cache your credentials as–in the worst case–it may mean that you’d need to make a new PAT if your old one is not cached and you didn’t save it elsewhere.\nCache your credentials for 10 million seconds  git config --global credential.helper 'cache --timeout=10000000'",
     "crumbs": [
-      "Data Science",
-      "Statistics"
+      "Version Control",
+      "Git CLI Snippets"
     ]
   },
   {
-    "objectID": "content/statistics.html#multivariate-statistics",
-    "href": "content/statistics.html#multivariate-statistics",
-    "title": "Statistics Tutorials",
-    "section": "Multivariate Statistics",
-    "text": "Multivariate Statistics\nThis slide deck includes:\n\nBrief introduction to multivariate statistics\nExplanation of resampling/permutation methods\nMultivariate data visualization explanation with some non-ordination examples\nCode demonstration for PCA, PCoA, and NMS in  R\n\nMultivariate Statistics Slides –  Full Screen",
+    "objectID": "content/conv-commits.html",
+    "href": "content/conv-commits.html",
+    "title": "Conventional Commits",
+    "section": "",
+    "text": "I use Git to preserve the history of files in the vast majority of my projects but I am largely self-taught and thus feel like I periodically stumble onto fabulous features I didn’t know existed. For example, I was introduced to Conventional Commits which is a system for making more informative commit messages in version control systems.\nI’ve long appreciated that “update” is not an ideal commit message but it can be hard to know which files should be staged into a commit or how much rambling information is useful in the long term. I’ve really enjoyed using this system to formalize both the frequency of my commits and the content of the associated messages.\n\nExplanation\nA conventional commit is one that uses one of the allowed “types” followed by a colon and then a short description of the specific content of that commit. As an example, your commit might look like: docs: improve readme. Making sure a commit fits only a single ‘type’ (and that all of the changes for a particular ‘type’ are in the same commit) has been a really useful scaffold for me. If it’s a breaking change you put a ! after the ‘type’ but before the : (e.g., feat!: remove tip page from site).\nI’m doing my best to be consistent in using this system going forward but this  GitHub repository is one good example of my approach to this method.\n\n\nAvailable ‘Types’\nFor reference, here’s the full list of official ‘types’ (and one bonus that I use sometimes). Note that I added fun symbols for each type that are not official.\n\n\n\n\n\n\n\n\nType\nSymbol\nDescription\n\n\n\n\nbuild\n\nChanges to build system or external dependencies (e.g., Quarto extensions, etc.)\n\n\nchore\n\nChanges made as a byproduct of a ‘real’ action (e.g., re-rendering a Quarto website to fix a deployment issue). This is one of my un-official additions!\n\n\nci\n\nChanges to continuous integration (“CI”) operations (e.g., GitHub Actions, etc.)\n\n\ndev\n\nExperimental changes that you may want to revisit in the future. This is one of my un-official additions!\n\n\ndocs\n\nChanges to documentation\n\n\nfeat\n\nChanges that introduce a new feature\n\n\nfix\n\nChanges that fix a bug\n\n\nperf\n\nChanges that affect (improve) performance\n\n\nrefactor\n\nChanges that neither fix a bug nor add a feature. Used when the output of the code is unchanged but the way in which that output is reached has changed\n\n\nstyle\n\nChanges that do not affect the meaning of the code (e.g., white space, formatting, etc.)\n\n\ntest\n\nChanges that create or modify tests",
     "crumbs": [
-      "Data Science",
-      "Statistics"
+      "Version Control",
+      "Conventional Commits"
     ]
   },
   {
-    "objectID": "content/statistics.html#random-forest",
-    "href": "content/statistics.html#random-forest",
-    "title": "Statistics Tutorials",
-    "section": "Random Forest",
-    "text": "Random Forest\nThis slide deck includes:\n\nCode demo for performing random forest in  R\n\nRandom Forest Slides –  Full Screen",
+    "objectID": "content/facilitation.html",
+    "href": "content/facilitation.html",
+    "title": "Inclusive Facilitation Tutorials",
+    "section": "",
+    "text": "The below tutorials are all focused on facilitation and team science topics. See sub-headings for more specifics!",
+    "crumbs": [
+      "Team Science",
+      "Facilitation"
+    ]
+  },
+  {
+    "objectID": "content/facilitation.html#david-kantors-four-player-model",
+    "href": "content/facilitation.html#david-kantors-four-player-model",
+    "title": "Inclusive Facilitation Tutorials",
+    "section": "David Kantor’s Four Player Model",
+    "text": "David Kantor’s Four Player Model\nThis slide deck includes:\n\nBrief background on the four player model\nExplanation of major components\nIdentification of some “stuck” communication patterns and suggestions for how to resolve them\n\nFour Player Model Slides –  Full Screen",
+    "crumbs": [
+      "Team Science",
+      "Facilitation"
+    ]
+  },
+  {
+    "objectID": "content/r-code.html",
+    "href": "content/r-code.html",
+    "title": "R Code Tutorials",
+    "section": "",
+    "text": "The below tutorials are all focused on neat features of the R programming language. See sub-headings for more specifics!",
     "crumbs": [
       "Data Science",
-      "Statistics"
+      "R Code"
+    ]
+  },
+  {
+    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612070656f706c652d70756c6c696e67203e7d7d-class-coercion",
+    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612070656f706c652d70756c6c696e67203e7d7d-class-coercion",
+    "title": "R Code Tutorials",
+    "section": " Class Coercion",
+    "text": "Class Coercion\nThe R programming language is extremely useful for a variety of data science tasks. It–and other object-oriented programming languages–allow storing values in “objects” and then using those objects to re-call and use the values to which they are bound. In order to combine different “types” of values, R has to “coerce” one or both of the values into a shared type (sometimes a.k.a. “class” depending on what you’re working on).\n\nCoercion Rules\nThe order of this coercion is logical  integer  double  character. Logicals are the most specific type of atomic vector and the order proceeds to characters which are the most general type. It might be helpful to consider some examples. Let’s begin by making one object for each atomic type (identified above).\n\nLogicalIntegerDoubleCharacter\n\n\n\nmy_logi &lt;- c(TRUE, FALSE)\ntypeof(x = my_logi)\n\n[1] \"logical\"\n\n\n\n\n\n1my_int &lt;- c(4L, 5L, 6L)\ntypeof(x = my_int)\n\n\n1\n\nThe L at the end is for “length” and ensures that number is type\n\n\n\n\n[1] \"integer\"\n\n\n\n\n\n2my_doub &lt;- c(3.14, 77.0, 20)\ntypeof(x = my_doub)\n\n\n2\n\nEven though “20” looks like an integer, R will consider it a double without the trailing L\n\n\n\n\n[1] \"double\"\n\n\n\n\n\nmy_char &lt;- c(\"a\", \"b\", \"c\")\ntypeof(x = my_char)\n\n[1] \"character\"\n\n\n\n\n\nNow that we have those, let’s combine them in sequence so we can see the coercion rules in action!\n\nLogical + IntegerInteger + DoubleDouble + Character\n\n\n\nmy_logi.int &lt;- c(my_logi, my_int)\nmy_logi.int\n\n[1] 1 0 4 5 6\n\ntypeof(x = my_logi.int)\n\n[1] \"integer\"\n\n\n\n\n\nmy_int.doub &lt;- c(my_int, my_doub)\nmy_int.doub\n\n[1]  4.00  5.00  6.00  3.14 77.00 20.00\n\ntypeof(x = my_int.doub)\n\n[1] \"double\"\n\n\n\n\n\nmy_doub.char &lt;- c(my_doub, my_char)\nmy_doub.char\n\n[1] \"3.14\" \"77\"   \"20\"   \"a\"    \"b\"    \"c\"   \n\ntypeof(x = my_doub.char)\n\n[1] \"character\"\n\n\n\n\n\n\n\nOther Coercion Variants\nYou may have noticed that the above examples are missing some classes of object with which you may work regularly. These were absent from the above examples because the first component of this tip is restricted only to “type” coercion while you may be thinking of “class” coercion. See below for some examples that may address what felt missing above.\n\nNumeric CoercionFactor CoercionDate CoercionDate-Time Coercion\n\n\n“Numeric” values are technically inclusive of both integers and doubles. The reason to avoid that phrasing earlier was just to be more precise about the coercion rules between integers and doubles.\n\n\nFactors are a special case of an integer. This does mean that coercing a factor can have surprising results in some cases.\n\n# Make our character object into a factor\nmy_fact &lt;- as.factor(x = my_char)\nmy_fact\n\n[1] a b c\nLevels: a b c\n\n\n\n# Check the type & class\ntypeof(x = my_fact)\n\n[1] \"integer\"\n\nclass(x = my_fact)\n\n[1] \"factor\"\n\n\n\n# Coerce it by combining with a double\nmy_doub.fact &lt;- c(my_doub, my_fact)\n3my_doub.fact\ntypeof(x = my_doub.fact)\n\n\n3\n\nBecause doubles “win” coercion against integers, our a, b, and c become 1.00, 2.00, and 3.00 respectively!\n\n\n\n\n[1]  3.14 77.00 20.00  1.00  2.00  3.00\n[1] \"double\"\n\n\n\n\nDates are a special case of a double. They represent the number of days since January 1st, 1970. Like factors, this means that coercion can behave in a way that surprises you.\n\n# Make a date\nmy_date &lt;- as.Date(x = \"2024-10-13\")\n\n# Check the type & class\ntypeof(x = my_date)\n\n[1] \"double\"\n\nclass(x = my_date)\n\n[1] \"Date\"\n\n# Coerce it by combining with a character\nmy_char.date &lt;- c(my_char, my_date)\nmy_char.date\n\n[1] \"a\"     \"b\"     \"c\"     \"20009\"\n\ntypeof(x = my_char.date)\n\n[1] \"character\"\n\n\n\n\nDate-times are a special case of a double. They represent the number of seconds since January 1st, 1970. Just like dates, this can make coercion surprising here as well.\n\n# Make a datetime\nmy_datetime &lt;- as.POSIXct(\"2024-10-13 23:00\", tz = \"UTC\")\n\n# Check the type & class\ntypeof(x = my_datetime)\n\n[1] \"double\"\n\nclass(x = my_datetime)\n\n[1] \"POSIXct\" \"POSIXt\" \n\n# Coerce it by combining with a character\nmy_char.datetime &lt;- c(my_char, my_datetime)\nmy_char.datetime\n\n[1] \"a\"          \"b\"          \"c\"          \"1728860400\"\n\ntypeof(x = my_char.datetime)\n\n[1] \"character\"",
+    "crumbs": [
+      "Data Science",
+      "R Code"
+    ]
+  },
+  {
+    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612066696c652d636972636c652d6578636c616d6174696f6e203e7d7d-signaling-conditions",
+    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612066696c652d636972636c652d6578636c616d6174696f6e203e7d7d-signaling-conditions",
+    "title": "R Code Tutorials",
+    "section": " Signaling Conditions",
+    "text": "Signaling Conditions\nMany programming languages rely on being able to signal “conditions” when code doesn’t work as intended. These conditions range from effectively ‘for your information’ notes all the way to full-blown errors. See the tabs below for the three most common conditions in R\n\nMessageWarningError\n\n\nMessages indicate that an action has been taken on the user’s behalf but not necessarily a problem. These can be useful to explicitly inform a user about an assumed default value or–for code that iterates for a long time–reassure users that the function is still working.\n\nmessage(\"Pssst\")\n\nPssst\n\n\n\n\nWarnings indicate that something has gone wrong but the function could at least partially recover. These can be useful when some facet of a user’s input is incorrect but the code can still complete. I often uses warnings in my custom functions that have at least one argument that expects a logical (i.e., T or F). If the user supplies anything other than a logical, I return a warning and coerce that argument to whatever default logical I originally defined.\n\nwarning(\"Oops\")\n\nWarning: Oops\n\n\n\n\nErrors indicate that that the function cannot continue and execution must stop. Including custom input checks with informative messages in an important facet of package development! And in non-function code, error messages are your first indicating that something is not working as it should.\n\nstop(\"Oh no\")\n1#&gt; Error: Oh no\n\n\n1\n\nI included what this looks like as a commented-out line because otherwise the website can’t render this page.",
+    "crumbs": [
+      "Data Science",
+      "R Code"
+    ]
+  },
+  {
+    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120726570656174203e7d7d-looping-across-integers",
+    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120726570656174203e7d7d-looping-across-integers",
+    "title": "R Code Tutorials",
+    "section": " Looping Across Integers",
+    "text": "Looping Across Integers\nWhen iterating a given operation it is common to loop across some integer. For example, maybe you’re looping across a list and want to use the numeric position of each element of the list. Typically, this is accomplished like so:\n\n# Define vector\nmy_vec &lt;- c(\"a\", \"b\", \"c\")\n\n# Loop across it\nfor(k in 1:length(my_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", my_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\nProcessing a\nProcessing b\nProcessing c\n\n\nThis works in this case but if the vector of values has no elements, the loop will behave unexpectedly. This is because 1:length of an empty vector returns 1 and 0! Let’s demonstrate this here:\n\n# Make an empty vector\nempty_vec &lt;- c()\n\n# Loop across it\nfor(k in 1:length(empty_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", empty_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\nProcessing \nProcessing \n\n# Demonstrate how the loop interpreted the `1:length` bit\n1:length(empty_vec)\n\n[1] 1 0\n\n\nSee how the loop still appears to work but isn’t returning values that might be expected? This can be especially challenging to debug with a more complex (i.e., more realistic) loop. However, we can reformat the first part of the loop to use seq_along instead of 1:length. The loop will still not work but it will be more clear that the issue is with your initial vector of inputs.\n\n# Loop across the empty vector\n1for(k in seq_along(empty_vec)){\n  \n  # Print the kth letter\n  cat(\"Processing \", empty_vec[[k]], \"\\n\", sep=\"\")\n  \n}\n\n# Demonstrate how the loop interpreted the `seq_along` bit\nseq_along(empty_vec)\n\n\n1\n\nTechnically, seq_along has an along.with argument but for conciseness I’ve let it be implicit in this demo\n\n\n\n\ninteger(0)",
+    "crumbs": [
+      "Data Science",
+      "R Code"
+    ]
+  },
+  {
+    "objectID": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612068616e64732d686f6c64696e672d636972636c65203e7d7d-selecting-elements",
+    "href": "content/r-code.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612068616e64732d686f6c64696e672d636972636c65203e7d7d-selecting-elements",
+    "title": "R Code Tutorials",
+    "section": " Selecting Elements",
+    "text": "Selecting Elements\n\n[, [[, and $\nIn R, there are three primary methods of selecting elements in an object – [, [[, and $. However, many R users don’t actually know how the three methods differ from one another. The following attempts to clarify this! Let’s start with a multi-element list and then check out an example of each.\n\n# Make a 3-element list\nmy_list &lt;- list(\"a\" = 1:3, \"b\" = \"hello\", \"c\" = 7:9)\n\n\nSingle Bracket - [Double Brackets - [[Dollar Sign - $\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x[1] grabs the whole first train car. This means that the extracted bit is still the same type of data as the original object; in this case that means we still have a list, just this time it has only a single element.\n\n# Select with position\nmy_list[1]\n\n$a\n[1] 1 2 3\n\n\nUsing either element position or element name (if there is one) is supported.\n\n# Select with name\nmy_list[\"c\"]\n\n$c\n[1] 7 8 9\n\n\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x[[1]] grabs the contents of the whole first train car. This means that the type of data changes to whatever is stored in that element. In this case that means we now have a vector.\n\nmy_list[[1]]\n\n[1] 1 2 3\n\n\nAgain, both element position and element name (if there is one) are supported.\n\nmy_list[[\"c\"]]\n\n[1] 7 8 9\n\n\n\n\nIf x is a train with multiple cars where each car may contain some number of items, x$name also grabs the contents of the whole first train car. x$name is shorthand for x[[\"name\"]]! However, only the element name is supported when using this method for selecting an element.\n\nmy_list$a\n\n[1] 1 2 3\n\n\n\n\n\n\n\n[[ versus $\nThe above examples show how [[ and $ function similarly but there is an important caveat to this! If name is an object containing one of the names in x, then the two methods differ. x[[name]] will get the entity that matches the value of name while x$name will get an entity that is itself named name. See an example below:\n\n# Make a new list\nmy_list2 &lt;- list(\"d\" = 4, \"e\" = 5, \"f\" = 6)\n\n# Make an object containing the name we want\nwanted_bit &lt;- \"e\"\n\n# Select it with double brackets\n1my_list2[[wanted_bit]]\n\n\n1\n\nwanted_bit is interpreted as \"e\" because that is the value bound to that object.\n\n\n\n\n[1] 5\n\n\n\n# Select it with a dollar sign\n2my_list2$wanted_bit\n\n\n2\n\nThis returns NULL because \"wanted_bit\" is not the name of any element of this list.\n\n\n\n\nNULL",
+    "crumbs": [
+      "Data Science",
+      "R Code"
+    ]
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#a-guide-to-your-process",
+    "href": "content/slides_data-viz-with-r.html#a-guide-to-your-process",
+    "title": "Data Visualization With R",
+    "section": "A Guide to Your Process",
+    "text": "A Guide to Your Process\nScheduling\nLearning Objectives\nPractice\nSupporting Information\nClass Discussion"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#todays-plan",
+    "href": "content/slides_data-viz-with-r.html#todays-plan",
+    "title": "Data Visualization With R",
+    "section": "Today’s Plan",
+    "text": "Today’s Plan\n\nCore ggplot\nAdding geometries\nMultiple geometries\nSetting color\nCustomizing colors"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#todays-learning-objectives",
+    "href": "content/slides_data-viz-with-r.html#todays-learning-objectives",
+    "title": "Data Visualization With R",
+    "section": "Today’s Learning Objectives",
+    "text": "Today’s Learning Objectives\nAfter today’s session you will be able to:\n\n\nCreate ggplot2 graphs\nModify ggplot2 graph aesthetics and customize labels / colors"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#data-visualization",
+    "href": "content/slides_data-viz-with-r.html#data-visualization",
+    "title": "Data Visualization With R",
+    "section": "Data Visualization",
+    "text": "Data Visualization\n\nFundamental part of scientific process\n\n\n\n\n\nImportant for:\n\nFigures in papers / presentations\n“Eyeball test” of statistical results\nIdentifying errors in data (e.g., unreasonably high/low points, typos, etc.)\n\n\n\n\n\n\n\nNote on word choice\n\nVisualization == figures == graphs == plots\n“Figures” are implicitly publication-quality but fundamentally still graphs"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#data-viz-in-r",
+    "href": "content/slides_data-viz-with-r.html#data-viz-in-r",
+    "title": "Data Visualization With R",
+    "section": "Data Viz in R",
+    "text": "Data Viz in R\nTwo main options for data viz in R:\n\n\nBase R\n\nFrom base R\nSimple but functional\nBase R function syntax\n\n\nggplot2\n\nFrom ggplot2 package\nModular functions allow range of complexity\nSyntax similar to tidyverse but not identical\nName derived from Grammar of Graphics"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#data-viz-in-r-1",
+    "href": "content/slides_data-viz-with-r.html#data-viz-in-r-1",
+    "title": "Data Visualization With R",
+    "section": "Data Viz in R",
+    "text": "Data Viz in R\nTwo main options for data viz in R:\n\n\nBase R\n\n\n\n\n\n\n\n\n\n\nggplot2"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#plot-structure-ggplot2",
+    "href": "content/slides_data-viz-with-r.html#plot-structure-ggplot2",
+    "title": "Data Visualization With R",
+    "section": "Plot Structure: ggplot2",
+    "text": "Plot Structure: ggplot2\n\nRequires three components (+ optional fourth)\n\n\n\n\nData object to plot\n\n\n\nMapping aesthetics\n\nE.g., which column is on each axis, etc.\nI.e., which variable is “mapped to” a given plot component\n\n\n\n\n\nOne or more geometries\n\nDetermines what type of plot you have\n\n\n\n\n\nTheme elements\n\nControls plot-level formatting"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#core-ggplot-creation",
+    "href": "content/slides_data-viz-with-r.html#core-ggplot-creation",
+    "title": "Data Visualization With R",
+    "section": "Core ggplot Creation",
+    "text": "Core ggplot Creation\n\nCore plot is just data object + aesthetics\n\nTells ggplot to create a plot with specified axes\n\n\n\n\n\n\nData object is inherited by every other layer of the plot\n\nSo only needs to be specified once!\n\n\n\n\n\n\n\nWhat aesthetics can you specify?\n\nX/Y axes\nColor(s) of geometries"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#core-graph-syntax",
+    "href": "content/slides_data-viz-with-r.html#core-graph-syntax",
+    "title": "Data Visualization With R",
+    "section": "Core Graph Syntax",
+    "text": "Core Graph Syntax\n\nFundamental graph syntax requires two functions:\n\nggplot\naes\n\n\n\n\n\nCheck out this example:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var))"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#core-ggplot2",
+    "href": "content/slides_data-viz-with-r.html#core-ggplot2",
+    "title": "Data Visualization With R",
+    "section": "Core ggplot2",
+    "text": "Core ggplot2\n\n\nGet prepared for this practice\n\nCreate a script for this week\nDownload and read in the “minnow.csv” data\n\n\n\n\n\n\nUsing ggplot2, make a graph with the minnow data where:\n\nFish species is on the X axis\nDiameter of fish nest is on the Y axis\n\n\n\n\n\n\n\nWhat does the resulting graph look like?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#core-ggplot2-1",
+    "href": "content/slides_data-viz-with-r.html#core-ggplot2-1",
+    "title": "Data Visualization With R",
+    "section": "Core ggplot2",
+    "text": "Core ggplot2"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#plot-type-geometries",
+    "href": "content/slides_data-viz-with-r.html#plot-type-geometries",
+    "title": "Data Visualization With R",
+    "section": "Plot Type & Geometries",
+    "text": "Plot Type & Geometries\n\nWhy does the plot not have anything on it?\n\nBecause ggplot2 needs you to specify your geometry!\n\n\n\n\n\n\nGeometries are functions you add to a plot to make the desired plot type\n\nAll start with geom_...\nE.g., geom_bar, geom_point, etc.\n\n\n\n\n\n\n\nGeometry determines the type of plot\n\nE.g., bar plot, scatterplot, etc."
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#adding-elements",
+    "href": "content/slides_data-viz-with-r.html#adding-elements",
+    "title": "Data Visualization With R",
+    "section": "Adding Elements",
+    "text": "Adding Elements\n\nUse + to add geometries to a plot\n\n\n\n\n\nExample syntax:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var)) +\n    # Make it a scatterplot\n    geom_point()\n\n\n\n\n\nThis syntax is unique to ggplot2\n\nRefers to stacked layers of plot information"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometries",
+    "href": "content/slides_data-viz-with-r.html#geometries",
+    "title": "Data Visualization With R",
+    "section": "Geometries",
+    "text": "Geometries\n\n\nLet’s practice adding geometries!\n\nCopy the code you wrote for the previous graph\nAdd a + to the end of the line\nIn the next line add geom_point()\n\n\n\n\n\n\nWhat does that give you?\n\n\n\n\n\n\nCopy that code and change geom_point() to geom_boxplot()\n\nWhat do you have now?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometries-1",
+    "href": "content/slides_data-viz-with-r.html#geometries-1",
+    "title": "Data Visualization With R",
+    "section": "Geometries",
+    "text": "Geometries"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#temperature-check",
+    "href": "content/slides_data-viz-with-r.html#temperature-check",
+    "title": "Data Visualization With R",
+    "section": "Temperature Check",
+    "text": "Temperature Check\nHow are you Feeling?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometries-cont.",
+    "href": "content/slides_data-viz-with-r.html#geometries-cont.",
+    "title": "Data Visualization With R",
+    "section": "Geometries Cont.",
+    "text": "Geometries Cont.\n\nGeometries “know” what data to use because of your core plot\n\nI.e., in your top-level ggplot and aes functions\n\n\n\n\n\n\nGeometries do support arguments but minimal graphs don’t use them\n\n\n\n\n\n\nMappings/aesthetics inherited from top to bottom"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries",
+    "href": "content/slides_data-viz-with-r.html#multiple-geometries",
+    "title": "Data Visualization With R",
+    "section": "Multiple Geometries",
+    "text": "Multiple Geometries\n\nYou can add multiple geometries to the same plot!\n\nBut order matters!\n\n\n\n\n\n\nGeometries added later are “in front” of earlier geometries\n\n\n\n\n\n\nSimilar to how first geometry is “in front” of core ggplot"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries-1",
+    "href": "content/slides_data-viz-with-r.html#multiple-geometries-1",
+    "title": "Data Visualization With R",
+    "section": "Multiple Geometries",
+    "text": "Multiple Geometries\n\n\nMake a graph with both geom_boxplot and geom_point\n\nAdd a + after whichever you put first, then put the other\n\n\n\n\n\n\nWhat happens if geom_boxplot is first?\n\n\n\n\n\n\nVersus if geom_point is first?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#multiple-geometries-2",
+    "href": "content/slides_data-viz-with-r.html#multiple-geometries-2",
+    "title": "Data Visualization With R",
+    "section": "Multiple Geometries",
+    "text": "Multiple Geometries\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSee how points are “behind” boxplots on the left?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#axis-titles",
+    "href": "content/slides_data-viz-with-r.html#axis-titles",
+    "title": "Data Visualization With R",
+    "section": "Axis Titles",
+    "text": "Axis Titles\n\nAxis titles default to column name passed to aes\n\n\n\n\n\nGood column names are usually not good plot axis labels!\n\n\n\n\n\n\nColumn names should have no spaces / may or may not be capitalized\n\nPlot axes should have spaces and be at least somewhat capitalized\nUnits may be in parentheses"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#manual-axis-labels",
+    "href": "content/slides_data-viz-with-r.html#manual-axis-labels",
+    "title": "Data Visualization With R",
+    "section": "Manual Axis Labels",
+    "text": "Manual Axis Labels\n\nCan set labels manually to be prettier with labs function!\n\n\n\n\n\nlabs has arguments x and y that expect characters to put as titles\n\n\n\n\n\n\nExample syntax:\n\n# Make a simple `ggplot2` plot\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\")"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#axis-labels",
+    "href": "content/slides_data-viz-with-r.html#axis-labels",
+    "title": "Data Visualization With R",
+    "section": "Axis Labels",
+    "text": "Axis Labels\n\n\nCopy your code for the plot with:\n\nBoth a boxplot and points\nPoints in front of boxplots\n\n\n\n\n\n\nUse labs to do do the following:\n\nCapitalize “species” and “diameter”\nPut “cm” in parentheses on the y-axis\n\n\n\n\n\n\n\nWhat does that graph look like?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#axis-labels-1",
+    "href": "content/slides_data-viz-with-r.html#axis-labels-1",
+    "title": "Data Visualization With R",
+    "section": "Axis Labels",
+    "text": "Axis Labels"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#manual-label-cautionary-note",
+    "href": "content/slides_data-viz-with-r.html#manual-label-cautionary-note",
+    "title": "Data Visualization With R",
+    "section": "Manual Label Cautionary Note",
+    "text": "Manual Label Cautionary Note\n\nIf you mis-apply the labels your plot will still work but will be wrong\n\n\n\n\n\nSame plot but flipped labels and no way to know which is correct!"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#coloring-geometries",
+    "href": "content/slides_data-viz-with-r.html#coloring-geometries",
+    "title": "Data Visualization With R",
+    "section": "Coloring Geometries",
+    "text": "Coloring Geometries\n\nYou can color geometries by other columns in the data!\n\nYou just need to pass them to the color or fill aesthetics\n\n\n\n\n\n\nExample syntax:\n\n# Make a plot where the color and y-axis are mapped to the same variable\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var, color = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\")\n\n\n\n\n\nColor != Fill\n\nColor = borders / solid points\nFill = interior of shapes / points"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometry-color",
+    "href": "content/slides_data-viz-with-r.html#geometry-color",
+    "title": "Data Visualization With R",
+    "section": "Geometry Color",
+    "text": "Geometry Color\n\n\nTake the plot you created during the previous practice:\n\nWhat happens if you map color to species in the aes call at the top?\n\n\n\n\n\n\nChange color to fill. Now what does the plot look like?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometry-color-1",
+    "href": "content/slides_data-viz-with-r.html#geometry-color-1",
+    "title": "Data Visualization With R",
+    "section": "Geometry Color",
+    "text": "Geometry Color\n\n\n\ncolor = species\n\n\n\n\n\n\n\n\n\n\nfill = species"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometry-color-2",
+    "href": "content/slides_data-viz-with-r.html#geometry-color-2",
+    "title": "Data Visualization With R",
+    "section": "Geometry Color",
+    "text": "Geometry Color\n\n\nWhat happens if you map species to both color and fill?\n\n\n\n\nTry it and find out!"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#geometry-color-3",
+    "href": "content/slides_data-viz-with-r.html#geometry-color-3",
+    "title": "Data Visualization With R",
+    "section": "Geometry Color",
+    "text": "Geometry Color"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#customizing-colors",
+    "href": "content/slides_data-viz-with-r.html#customizing-colors",
+    "title": "Data Visualization With R",
+    "section": "Customizing Colors",
+    "text": "Customizing Colors"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#finding-fun-colors",
+    "href": "content/slides_data-viz-with-r.html#finding-fun-colors",
+    "title": "Data Visualization With R",
+    "section": "Finding Fun Colors",
+    "text": "Finding Fun Colors\n\nCoolors (coolors.co/palettes/popular)\n\nMany options + search bar to narrow results\n\n\n\n\n\n\nColor Brewer 2.0 (colorbrewer2.org)\n\nFewer options but checkbox for colorblind safe palettes only\n\n\n\n\n\n\n\nColors identified as hexadecimal codes\n\nHexadecimal structure: #RRGGBB"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#hexadecimal-aside",
+    "href": "content/slides_data-viz-with-r.html#hexadecimal-aside",
+    "title": "Data Visualization With R",
+    "section": "Hexadecimal Aside",
+    "text": "Hexadecimal Aside\n\nHexadecimal = 16 digits\n\n0-9 + a-f\n\n\n\n\n\n\nRed/Green/Blue hues can be between 0 and 255\n\n“Colors” are combinations of 0-255 of R/G/B\n\n\n\n\n\n\n\nColor with regular numbers = #RRRGGGBBB\n\nIf using hexadecimals: three fewer numbers to store in a computer\nEach color x 103-106s of pixels would compound “extra” digits’ memory demands"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#manually-setting-colors",
+    "href": "content/slides_data-viz-with-r.html#manually-setting-colors",
+    "title": "Data Visualization With R",
+    "section": "Manually Setting Colors",
+    "text": "Manually Setting Colors\n\nUse scale_fill_manual() or scale_color_manual()\n\nEach has one argument: values\n\n\n\n\n\n\nNeeds a named vector of hexadecimal codes\n\n\nc(\"name 1\" = \"entry 1\", \"name 2\" = \"entry 2\", \"name 3\" = \"entry 3\")\n\n   name 1    name 2    name 3 \n\"entry 1\" \"entry 2\" \"entry 3\" \n\n\n\n\n\n\n\nExample syntax:\n\n# Make a plot where the color and y-axis are mapped to the same variable\nggplot(data = my_df, mapping = aes(x = x_var, y = y_var, color = y_var)) +\n    # Make it a scatterplot\n    geom_point() +\n    # Add custom axis labels\n    labs(x = \"Custom X Label\", y = \"Custom Y Label\") +\n    # Customize colors\n    scale_color_manual(values = c(\"name 1\" = \"#00FF00\", \"name 2\" = \"#FF0000\", \"name 3\" = \"#0000FF\"))"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#set-colors",
+    "href": "content/slides_data-viz-with-r.html#set-colors",
+    "title": "Data Visualization With R",
+    "section": "Set Colors",
+    "text": "Set Colors\n\n\nTo the graph you made in the previous practice:\n\nMake species fill with custom colors\n\n\n\n\n\nVisit one of the sites I suggested to pick your colors\n\nCoolors (coolors.co/palettes/popular)\nColor Brewer 2.0 (colorbrewer2.org)\n\n\n\n\n\nWhat does that final plot look like?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#set-colors-1",
+    "href": "content/slides_data-viz-with-r.html#set-colors-1",
+    "title": "Data Visualization With R",
+    "section": "Set Colors",
+    "text": "Set Colors"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#temperature-check-1",
+    "href": "content/slides_data-viz-with-r.html#temperature-check-1",
+    "title": "Data Visualization With R",
+    "section": "Temperature Check",
+    "text": "Temperature Check\nHow are you Feeling?"
+  },
+  {
+    "objectID": "content/slides_data-viz-with-r.html#thanks-questions",
+    "href": "content/slides_data-viz-with-r.html#thanks-questions",
+    "title": "Data Visualization With R",
+    "section": "Thanks! Questions?",
+    "text": "Thanks! Questions?"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#caveat-before-we-begin",
+    "href": "content/slides_multivariate-stats.html#caveat-before-we-begin",
+    "title": "Multivariate Statistics 101",
+    "section": "Caveat Before We Begin",
+    "text": "Caveat Before We Begin\n\n\n\nRead this book \n\n\n\n\nHas a complete R appendix for:\n\nEvery example\nEvery figure\nEvery operation\n\n\n\n\n\nEssentially the book is written in R Markdown\n\n\n\n\nBonus: actually pretty engaging to read!\n\nDespite subject matter"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#tutorial-outline",
+    "href": "content/slides_multivariate-stats.html#tutorial-outline",
+    "title": "Multivariate Statistics 101",
+    "section": "Tutorial Outline",
+    "text": "Tutorial Outline\n\n\nBackground\nResampling & Permutation\nMultivariate Data Visualization\nPrinciple Components Analysis\nNon-Metric Multidimensional Scaling"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#multivariate-background",
+    "href": "content/slides_multivariate-stats.html#multivariate-background",
+    "title": "Multivariate Statistics 101",
+    "section": "Multivariate Background",
+    "text": "Multivariate Background\n\nMultivariate data have more variables (p) than observations (q)\n\n\n\n\n\nI.e., more columns than rows\n\nTrue of most ecology/evolution datasets\n\n\n\n\n\n\n\nDiffers from univariate statistics\n\nUnivariate explores variation in one variable\nMultivariate explores variation in many variables (plus potential inter-relationships)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#resampling-methods",
+    "href": "content/slides_multivariate-stats.html#resampling-methods",
+    "title": "Multivariate Statistics 101",
+    "section": "Resampling Methods",
+    "text": "Resampling Methods\n\nFrequentist statistics uses distributions from theory\n\n\n\n\n\n\nResampling statistics uses distributions from data"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#theoretical-process",
+    "href": "content/slides_multivariate-stats.html#theoretical-process",
+    "title": "Multivariate Statistics 101",
+    "section": "Theoretical Process",
+    "text": "Theoretical Process\n\nTake samples from data (i.e., “re-sample”)\n\n\n\nCompare real observations to re-sampled groups\n\n\n\n\nEvaluate significance"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#permutation-notes",
+    "href": "content/slides_multivariate-stats.html#permutation-notes",
+    "title": "Multivariate Statistics 101",
+    "section": "Permutation Notes",
+    "text": "Permutation Notes\n\nPermutation methods are non-parametric\n\nBecause they don’t rely on a theoretical distribution\n\n\n\n\n\n\nPermutation methods are flexible\n\nCan assess standard & non-standard experimental designs\nHandle high-dimensional data (more variables than observations)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#two-major-flavors",
+    "href": "content/slides_multivariate-stats.html#two-major-flavors",
+    "title": "Multivariate Statistics 101",
+    "section": "Two Major “Flavors”",
+    "text": "Two Major “Flavors”\n\n\nFull Permutation\n\nPermute whole dataset\n\n\nResidual Permutation\n\nFit desired model\nPermute the residuals\n\nLess sensitive to outliers"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#multivariate-visualization",
+    "href": "content/slides_multivariate-stats.html#multivariate-visualization",
+    "title": "Multivariate Statistics 101",
+    "section": "Multivariate Visualization",
+    "text": "Multivariate Visualization\n\nTypically involves “ordination”\n\n\n\n\n\nFrequently uses “multidimensional scaling”\n\nI.e., getting from many variables to fewer, more easily visualizable variables\nStill representative of multivariate nature of data\n\n\n\n\n\n\n\nCommon ordination methods include:\n\nPrincipal Components Analysis (PCA)\nPrincipal Coordinates Analysis (PCoA)\nNonmetric Multidimensional Scaling (NMS)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#principle-components-analysis-1",
+    "href": "content/slides_multivariate-stats.html#principle-components-analysis-1",
+    "title": "Multivariate Statistics 101",
+    "section": "Principle Components Analysis",
+    "text": "Principle Components Analysis\n\nGoal: reduce number of variables\n\n\n\n\n\nMechanism: create combinations of existing variables to summarize variation\n\nWant each combination to contain as much variation as possible\nSuch that you approach 100% variation summarized in only a few combinations\n\n\n\n\n\n\n\nResult: number of principal components equal to number of observations\n\nEach principle component has a known % variation explained"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#pca-process",
+    "href": "content/slides_multivariate-stats.html#pca-process",
+    "title": "Multivariate Statistics 101",
+    "section": "PCA Process",
+    "text": "PCA Process\n\nFor variables (Xi) you want to create indices (Ik)\n\n\n\n\n\nConsider the following example:\n\nI1 = X1 + X2 + X3 + X4 + X5\nI2 = X1 - X2 + X3 + X4 + X5\nI3 = X1 - X2 - X3 + X4 + X5\n…\nIk = X1 - X2 - X3 - X4 - X5"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#pca-special-consideration-1",
+    "href": "content/slides_multivariate-stats.html#pca-special-consideration-1",
+    "title": "Multivariate Statistics 101",
+    "section": "PCA Special Consideration 1",
+    "text": "PCA Special Consideration 1\n\nAxis orthogonality\n\nAxes are “constrained to orthogonality” because of goal of maximized explained variation\nPlain language: PC axes are perpendicular to one another\n\n\n\n\n\n\nMeans PC3 through PCn are defined as soon as PC1 and PC2 are\n\nFocusing on early PCs reduces the relevance of this issue"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#pca-special-consideration-2",
+    "href": "content/slides_multivariate-stats.html#pca-special-consideration-2",
+    "title": "Multivariate Statistics 101",
+    "section": "PCA Special Consideration 2",
+    "text": "PCA Special Consideration 2\n\nNot a hypothesis test\n\n\n\n\n\nPCA is great for visualizing patterns in data\n\nNot good for statistical evaluation\n\n\n\n\n\n\n\nI.e., PCA cannot–by itself–show support for your hypothesis"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#nonmetric-multidimensional-scaling",
+    "href": "content/slides_multivariate-stats.html#nonmetric-multidimensional-scaling",
+    "title": "Multivariate Statistics 101",
+    "section": "Nonmetric Multidimensional Scaling",
+    "text": "Nonmetric Multidimensional Scaling\n\nGoal: reduce number of variables\n\nSame as PCA!\n\n\n\n\n\n\nMechanism: scale dissimilarity of points to minimize “stress”\n\n“dissimilarity” != “distance”\nStress is a metric for tension between true spatial configuration of points versus the arrangement of their dissimilarity\n\n\n\n\n\n\n\nResult: number of NMS axes is defined by the user\n\nNMS reports stress of “best” solution (essentially a goodness of fit metric)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#nms-process",
+    "href": "content/slides_multivariate-stats.html#nms-process",
+    "title": "Multivariate Statistics 101",
+    "section": "NMS Process",
+    "text": "NMS Process\n\nChoose a starting configuration of points (randomly)\n\n\n\n\nMove points around and measure stress at each configuration\n\n\n\n\nRepeat until stress has been minimized\n\n\n\n\nReturn to step 1 with different starting points\n\nNecessary to avoid local stress minima\n\n\n\n\n\nContinue 1-4 until confident true minimum stress configuration has been found"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#nms-helicopter-analogy",
+    "href": "content/slides_multivariate-stats.html#nms-helicopter-analogy",
+    "title": "Multivariate Statistics 101",
+    "section": "NMS Helicopter Analogy",
+    "text": "NMS Helicopter Analogy"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#prepare",
+    "href": "content/slides_multivariate-stats.html#prepare",
+    "title": "Multivariate Statistics 101",
+    "section": "Prepare",
+    "text": "Prepare\n\nFirst, you’ll need to install and load a few  R packages\n\nWhile not technically necessary, the librarian package makes library management much simpler\n\n\n\n\n\n# Install librarian (if you need to)\n# install.packages(\"librarian\")\n\n# Install (if not already present) and load needed libraries\nlibrarian::shelf(vegan, RRPP, scatterplot3d, TeachingDemos, supportR)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#lichen-data",
+    "href": "content/slides_multivariate-stats.html#lichen-data",
+    "title": "Multivariate Statistics 101",
+    "section": "Lichen Data",
+    "text": "Lichen Data\n\nThe vegan package includes some lichen community composition data we can use for exploratory purposes\n\n\n\n\nWe’ll begin by loading that and creating artificial groups for later analysis\n\n\n\n\n# Load vegan's lichen dataset\nutils::data(\"varespec\", package = 'vegan')\n\n# Make some columns of known number of groups\ntreatment &lt;- c(rep.int(\"Trt1\", (nrow(varespec)/4)),\n               rep.int(\"Trt2\", (nrow(varespec)/4)),\n               rep.int(\"Trt3\", (nrow(varespec)/4)),\n               rep.int(\"Trt4\", (nrow(varespec)/4)))\n\n# And combine them into a single data object\nlichen_df &lt;- cbind(treatment, varespec)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#data-structure",
+    "href": "content/slides_multivariate-stats.html#data-structure",
+    "title": "Multivariate Statistics 101",
+    "section": "Data Structure",
+    "text": "Data Structure\n\nThis data object now has the following structure:\n\n\n# Check lichen data structure\nstr(lichen_df)\n\n'data.frame':   24 obs. of  45 variables:\n $ treatment: chr  \"Trt1\" \"Trt1\" \"Trt1\" \"Trt1\" ...\n $ Callvulg : num  0.55 0.67 0.1 0 0 ...\n $ Empenigr : num  11.13 0.17 1.55 15.13 12.68 ...\n $ Rhodtome : num  0 0 0 2.42 0 0 1.55 0 0.35 0.07 ...\n $ Vaccmyrt : num  0 0.35 0 5.92 0 ...\n $ Vaccviti : num  17.8 12.1 13.5 16 23.7 ...\n $ Pinusylv : num  0.07 0.12 0.25 0 0.03 0.12 0.1 0.1 0.05 0.12 ...\n $ Descflex : num  0 0 0 3.7 0 0.02 0.78 0 0.4 0 ...\n $ Betupube : num  0 0 0 0 0 0 0.02 0 0 0 ...\n $ Vacculig : num  1.6 0 0 1.12 0 0 2 0 0.2 0 ...\n $ Diphcomp : num  2.07 0 0 0 0 0 0 0 0 0.07 ...\n $ Dicrsp   : num  0 0.33 23.43 0 0 ...\n $ Dicrfusc : num  1.62 10.92 0 3.63 3.42 ...\n $ Dicrpoly : num  0 0.02 1.68 0 0.02 0.02 0 0.23 0.2 0 ...\n $ Hylosple : num  0 0 0 6.7 0 0 0 0 9.97 0 ...\n $ Pleuschr : num  4.67 37.75 32.92 58.07 19.42 ...\n $ Polypili : num  0.02 0.02 0 0 0.02 0.02 0 0 0 0 ...\n $ Polyjuni : num  0.13 0.23 0.23 0 2.12 1.58 0 0.02 0.08 0.02 ...\n $ Polycomm : num  0 0 0 0.13 0 0.18 0 0 0 0 ...\n $ Pohlnuta : num  0.13 0.03 0.32 0.02 0.17 0.07 0.1 0.13 0.07 0.03 ...\n $ Ptilcili : num  0.12 0.02 0.03 0.08 1.8 0.27 0.03 0.1 0.03 0.25 ...\n $ Barbhatc : num  0 0 0 0.08 0.02 0.02 0 0 0 0.07 ...\n $ Cladarbu : num  21.73 12.05 3.58 1.42 9.08 ...\n $ Cladrang : num  21.47 8.13 5.52 7.63 9.22 ...\n $ Cladstel : num  3.5 0.18 0.07 2.55 0.05 ...\n $ Cladunci : num  0.3 2.65 8.93 0.15 0.73 0.25 2.38 0.82 0.05 0.95 ...\n $ Cladcocc : num  0.18 0.13 0 0 0.08 0.1 0.17 0.15 0.02 0.17 ...\n $ Cladcorn : num  0.23 0.18 0.2 0.38 1.42 0.25 0.13 0.05 0.03 0.05 ...\n $ Cladgrac : num  0.25 0.23 0.48 0.12 0.5 0.18 0.18 0.22 0.07 0.23 ...\n $ Cladfimb : num  0.25 0.25 0 0.1 0.17 0.1 0.2 0.22 0.1 0.18 ...\n $ Cladcris : num  0.23 1.23 0.07 0.03 1.78 0.12 0.2 0.17 0.02 0.57 ...\n $ Cladchlo : num  0 0 0.1 0 0.05 0.05 0.02 0 0 0.02 ...\n $ Cladbotr : num  0 0 0.02 0.02 0.05 0.02 0 0 0.02 0.07 ...\n $ Cladamau : num  0.08 0 0 0 0 0 0 0 0 0 ...\n $ Cladsp   : num  0.02 0 0 0.02 0 0 0.02 0.02 0 0.07 ...\n $ Cetreric : num  0.02 0.15 0.78 0 0 0 0.02 0.18 0 0.18 ...\n $ Cetrisla : num  0 0.03 0.12 0 0 0 0 0.08 0.02 0.02 ...\n $ Flavniva : num  0.12 0 0 0 0.02 0.02 0 0 0 0 ...\n $ Nepharct : num  0.02 0 0 0 0 0 0 0 0 0 ...\n $ Stersp   : num  0.62 0.85 0.03 0 1.58 0.28 0 0.03 0.02 0.03 ...\n $ Peltapht : num  0.02 0 0 0.07 0.33 0 0 0 0 0.02 ...\n $ Icmaeric : num  0 0 0 0 0 0 0 0.07 0 0 ...\n $ Cladcerv : num  0 0 0 0 0 0 0 0 0 0 ...\n $ Claddefo : num  0.25 1 0.33 0.15 1.97 0.37 0.15 0.67 0.08 0.47 ...\n $ Cladphyl : num  0 0 0 0 0 0 0 0 0 0 ...\n\n\n\nEach column is an abbreviated lichen species name and the values are % cover"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#permutation-analysis",
+    "href": "content/slides_multivariate-stats.html#permutation-analysis",
+    "title": "Multivariate Statistics 101",
+    "section": "Permutation Analysis",
+    "text": "Permutation Analysis\n\nFirst, we’ll use the RRPP package to use permutation analysis\n\nHA: lichen community composition differs between at least two groups\nH0: lichen community composition does not differ\n\n\n\n\n\nNote that RRPP does require a special class of data object to perform analysis\n\n\n# Make the special data object class required by RRPP\nlichen_rpdf &lt;- RRPP::rrpp.data.frame(\"community\" = as.matrix(varespec),\n                                     \"treatment\" = lichen_df$treatment)\n\n# Fit permutation model\nlich_fit &lt;- RRPP::lm.rrpp(community ~ treatment, data = lichen_rpdf, iter = 999, RRPP = T)\n\n\nQuick argument explanation:\n\nThe iter argument is the number of permutations\nThe RRPP argument is whether to permute residuals (TRUE) or the full data (FALSE)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#permutation-analysis-results",
+    "href": "content/slides_multivariate-stats.html#permutation-analysis-results",
+    "title": "Multivariate Statistics 101",
+    "section": "Permutation Analysis Results",
+    "text": "Permutation Analysis Results\n\nTo check the results, we can use the anova function\n\nThis also allows us to specify the desired effect type\n\n\n\n# Check out the results of the analysis!\nRRPP::anova.lm.rrpp(lich_fit, effect.type = \"F\", print.progress = F)\n\n\nAnalysis of Variance, using Residual Randomization\nPermutation procedure: Randomization of null model residuals \nNumber of permutations: 1000 \nEstimation method: Ordinary Least Squares \nSums of Squares and Cross-products: Type I \nEffect sizes (Z) based on F distributions\n\n          Df    SS     MS     Rsq      F     Z Pr(&gt;F)    \ntreatment  3 19602 6533.9 0.46682 5.8369 3.655  0.001 ***\nResiduals 20 22388 1119.4 0.53318                        \nTotal     23 41990                                       \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nCall: RRPP::lm.rrpp(f1 = community ~ treatment, iter = 999, RRPP = T,  \n    data = lichen_rpdf)\n\n\n\nNow we get a fairly standard ANOVA table\n\nThe Z column is the “Z score” and is essentially the effect size"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#permutation-pairwise-comparisons",
+    "href": "content/slides_multivariate-stats.html#permutation-pairwise-comparisons",
+    "title": "Multivariate Statistics 101",
+    "section": "Permutation Pairwise Comparisons",
+    "text": "Permutation Pairwise Comparisons\n\nOnce we have our main results, we can also get pairwise comparison results\n\n\n# Perform pairwise comparisons\nlich_pairs &lt;- RRPP::pairwise(fit = lich_fit, groups = treatment)\n\n# Check results\nsummary(lich_pairs)\n\n\nPairwise comparisons\n\nGroups: Trt1 Trt2 Trt3 Trt4 \n\nRRPP: 1000 permutations\n\nLS means:\nVectors hidden (use show.vectors = TRUE to view)\n\nPairwise distances between means, plus statistics\n                 d UCL (95%)          Z Pr &gt; d\nTrt1:Trt2 16.48128  39.64863 -0.7289177  0.760\nTrt1:Trt3 38.04299  40.10757  1.5478150  0.067\nTrt1:Trt4 59.41369  38.99550  2.9255939  0.001\nTrt2:Trt3 37.15261  38.01919  1.5148939  0.063\nTrt2:Trt4 62.40360  39.28595  3.0093479  0.001\nTrt3:Trt4 50.44284  40.37863  2.2553908  0.005\n\n\n\nThese show that the fourth treatment significantly differs from the other three\n\nAnd the third marginally differs from the first and second"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#multivariate-data-visualization-1",
+    "href": "content/slides_multivariate-stats.html#multivariate-data-visualization-1",
+    "title": "Multivariate Statistics 101",
+    "section": "Multivariate Data Visualization",
+    "text": "Multivariate Data Visualization\n\nThere are a few non-ordination ways of doing multivariate visualization\n\nNote that these are mostly for exploratory purposes\n\n\n\n\n\nThey’re still helpful for checking the general ‘vibe’ of the data\n\nbut they may not hold up to formal review processes"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#d-scatterplot",
+    "href": "content/slides_multivariate-stats.html#d-scatterplot",
+    "title": "Multivariate Statistics 101",
+    "section": "3D Scatterplot",
+    "text": "3D Scatterplot\n\nPerhaps the simplest mode of multivariate data visualization is just to make a 3D scatterplot!\n\nStill technically counts as “multivariate” visualization\n\n\n\n\n\nPrimary benefit is that interpretation is pretty straightforward\n\n\n# Make 3D scatterplot with `scatterplot3d` library\nscatterplot3d::scatterplot3d(lichen_df$Callvulg, lichen_df$Empenigr, lichen_df$Rhodtome,\n                     xlab = \"Callvulg\", ylab = \"Empenigr\", zlab = \"Rhodtome\")"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#chernoff-faces",
+    "href": "content/slides_multivariate-stats.html#chernoff-faces",
+    "title": "Multivariate Statistics 101",
+    "section": "Chernoff Faces",
+    "text": "Chernoff Faces\n\nSome people have tried to make human’s capacity for comparing faces into a tool for data visualization\n\nData are transformed into human(-ish) faces with different dimensions\nI find these very scary\n\n\n\n# Make a matrix out of your desired data\nlich_mat &lt;- data.matrix(varespec)\n\n# Generate Chernoff face graph\nTeachingDemos::faces2(lich_mat, labels = lichen_df$treatment, scale = \"center\")"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#star-plots",
+    "href": "content/slides_multivariate-stats.html#star-plots",
+    "title": "Multivariate Statistics 101",
+    "section": "Star Plots",
+    "text": "Star Plots\n\nPerhaps most usefully, you can just make “star plots” to check multivariate data\n\n\n# Create star plots\ngraphics::stars(x = varespec, labels = lichen_df$treatment, key.loc = c(16, 9))"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#principal-components",
+    "href": "content/slides_multivariate-stats.html#principal-components",
+    "title": "Multivariate Statistics 101",
+    "section": "Principal Components",
+    "text": "Principal Components\n\nBefore we can visualize PCA results, we need to actually identify PC axes!\n\n\n# Perform Principal Components Analysis\nlich_pc &lt;- prcomp(x = varespec)\n\n# Summarize it to calculate '% variation explained' for each PC axis\nlich_pc_smry &lt;- summary(lich_pc)\n\n# Check the structure of the summarized object\nstr(lich_pc_smry)\n\nList of 6\n $ sdev      : num [1:24] 31.35 21.55 11.5 8.6 6.96 ...\n $ rotation  : num [1:44, 1:24] -0.01399 0.01566 -0.00646 -0.05168 0.00858 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:44] \"Callvulg\" \"Empenigr\" \"Rhodtome\" \"Vaccmyrt\" ...\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n $ center    : Named num [1:44] 1.88 6.33 0.35 2.11 11.46 ...\n  ..- attr(*, \"names\")= chr [1:44] \"Callvulg\" \"Empenigr\" \"Rhodtome\" \"Vaccmyrt\" ...\n $ scale     : logi FALSE\n $ x         : num [1:24, 1:24] -10.8 -27.8 -25.7 -31.8 -19.6 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:24] \"18\" \"15\" \"24\" \"27\" ...\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n $ importance: num [1:3, 1:24] 31.352 0.538 0.538 21.548 0.254 ...\n  ..- attr(*, \"dimnames\")=List of 2\n  .. ..$ : chr [1:3] \"Standard deviation\" \"Proportion of Variance\" \"Cumulative Proportion\"\n  .. ..$ : chr [1:24] \"PC1\" \"PC2\" \"PC3\" \"PC4\" ...\n - attr(*, \"class\")= chr \"summary.prcomp\""
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#principal-components-ordination",
+    "href": "content/slides_multivariate-stats.html#principal-components-ordination",
+    "title": "Multivariate Statistics 101",
+    "section": "Principal Components Ordination",
+    "text": "Principal Components Ordination\n\n# With that done, we can make a graph of that information!\nplot(x = lich_pc$x[,1], y = lich_pc$x[,2], pch = 20, \n     ## And do some fancy axis labels to get 'variation explained' in the plot\n     xlab = paste0(\"PC1 (\", (lich_pc_smry$importance[2, 1] * 100), \" % variation explained)\"), \n     ylab = paste0(\"PC2 (\", (lich_pc_smry$importance[2, 2] * 100), \" % variation explained)\"))"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#non-metric-multidimensional-scaling-1",
+    "href": "content/slides_multivariate-stats.html#non-metric-multidimensional-scaling-1",
+    "title": "Multivariate Statistics 101",
+    "section": "Non-Metric Multidimensional Scaling",
+    "text": "Non-Metric Multidimensional Scaling\n\nJust like PCA, we need to start by actually performing the scaling step\n\n\n\n\nSee here:\n\n\n# Perform NMS ordination\nlich_mds &lt;- vegan::metaMDS(comm = varespec, distance = \"bray\", k = 2, try = 50,\n                           autotransform = F, expand = F)\n\n\n\n\nQuick explanation of (some of) the arguments\n\ndistance is your preferred metric for dissimilarity\nk is the number of axes to scale to (typically 2 for standard plotting)\ntry is the number of starting data configurations (remember the helicopter analogy!)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#nms-ordination",
+    "href": "content/slides_multivariate-stats.html#nms-ordination",
+    "title": "Multivariate Statistics 101",
+    "section": "NMS Ordination",
+    "text": "NMS Ordination\n\nFortunately, we can use a nice ordination function from the supportR package to make the graph\n\n\n# Create NMS ordination\nsupportR::nms_ord(mod = lich_mds, groupcol = lichen_df$treatment)"
+  },
+  {
+    "objectID": "content/slides_multivariate-stats.html#thanks-questions",
+    "href": "content/slides_multivariate-stats.html#thanks-questions",
+    "title": "Multivariate Statistics 101",
+    "section": "Thanks! Questions?",
+    "text": "Thanks! Questions?"
+  },
+  {
+    "objectID": "content/sql.html",
+    "href": "content/sql.html",
+    "title": "Structured Query Language Tutorials",
+    "section": "",
+    "text": "The below tutorials are all focused on SQL. See sub-headings for more specifics! Acronyms used in this page include:",
+    "crumbs": [
+      "Data Science",
+      "SQL"
+    ]
+  },
+  {
+    "objectID": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120626f6f6b2d626f6f6b6d61726b203e7d7d-sql-term-glossary",
+    "href": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120626f6f6b2d626f6f6b6d61726b203e7d7d-sql-term-glossary",
+    "title": "Structured Query Language Tutorials",
+    "section": " SQL Term Glossary",
+    "text": "SQL Term Glossary\nI don’t do much SQL in my day-to-day (at time of writing anyway) so having a term glossary will prove useful in brushing up periodically. Note that SQL is mostly not case sensitive but I find it easier to keep all SQL verbs fully capitalized for some visual distinction between functions versus data objects/variables.\n\nCore Terms\nI’m dividing the core terms based on a general category for their purpose.\n\nQuery Existing TablesCreate a New TableAlter an Existing TableDelete a Table\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\n;\n{other fxns};\nA semicolon indicates the end of a clause/set of clauses in SQL. Including it is necessary to indicate that a query should be executed\n\n\nSELECT\nSELECT {column name(s)}\nPick only some columns from a given data table. Comparable to the function of the same name from the dplyr package in  R\n\n\nFROM\nFROM {table name}\nSpecify on which table the query should be operating. This is comparable to a data argument in  R or parameter in  Python\n\n\nWHERE\nWHERE {conditions}\nImpose conditions to restrict which rows of the table should be returned. Uses a number of conditional verbs\n\n\nORDER BY\nORDER BY {column}\nSort the rows of the returned table by the specified column\n\n\nOFFSET\nOFFSET {number of rows}\nReturn only the specified number of rows\n\n\nGROUP BY\nGROUP BY {column}\nPerform subsequent operations within unique levels of the specified column. Comparable to the function of the same name from the dplyr package in  R\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nCREATE TABLE\nCREATE TABLE {new table} ({column} {DataType} {TableConstraint} DEFAULT {default value}, ...)\nMake a new table by naming each column, deciding on its data type, giving it a constraint (optional), and setting the default value (optional)\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nALTER TABLE\nALTER TABLE {table}\nSimilar syntax to CREATE TABLE, same facets that were optional for that term are still optional here\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nDROP TABLE\nDROP TABLE {table}\nLike CREATE TABLE, can be used with or without a IF EXISTS clause. If you have tables that are dependent upon other tables (e.g., because of FOREIGN KEY), then you must remove that dependency before you can drop the table\n\n\n\n\n\n\n\n\nSubordinates to Core Terms\nTo my knowledge, the following SQL verbs can only be used in combination with one of the ‘core’ verbs included in the table above. Where possible, I’ve separated the subordinate terms into separate tabs depending on to which core term they are subordinate.\n\nSELECT SubordinatesWHERE SubordinatesFROM SubordinatesOther Subordinates\n\n\n\nAliasing with SELECT\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nAS\nSELECT {column} AS {alias}\nCreate an alias of the specified column. Aliases can be used to increase clarity of column names. Subsequent code can then use the alias instead of the original/actual column name. This also works for FROM\n\n\n\n\n\n\nSummarizing with SELECT\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nDISTINCT\nSELECT DISTINCT {column name}\nKeep only rows with unique values in the specified column. Comparable to the function of the same name from the dplyr package in  R\n\n\nCOUNT\nSELECT COUNT({column}) AS {new column}\nCounts the number of each unique entity in the specified column\n\n\nMIN/MAX/AVG/SUM\nSELECT AVG({column}) AS {new column}\nComputes the minimum/maximum/mean/sum (respectively) of the specified column\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\n=/!=\nWHERE {column} != \"{character}\"\nConditional operator for numbers and characters. Note that character conditions are case-sensitive and must be in quotes! Operators mean:, ‘equal to’ and ‘not equal to’ respectively\n\n\n&lt;/&gt;/&lt;=/&gt;=\nWHERE {column} &gt;= {#}\nConditional operators for numbers only. Operators mean:, ‘less than’, ‘greater than’, ‘less than or equal to’, and ‘greater than or equal to’ respectively\n\n\nAND\nWHERE {condition} AND {condition}\nKeep rows where both/all conditions are met. Comparable to  R’s &\n\n\nOR\nWHERE {condition} OR {condition}\nKeep rows where either/at least one condition is met. Comparable to  R’s |\n\n\nBETWEEN / NOT BETWEEN\nWHERE {column} BETWEEN {#} AND {#}\nKeep rows where the value is/is not between the specified numbers\n\n\nIN / NOT IN\nWHERE {column} IN ({#}, {#}, {#})\nKeep rows where the value is/is not in the provided set of numbers. Comparable to  R’s %in% operator. Works for bare numbers or quoted characters\n\n\nLIKE / NOT LIKE\nWHERE {column} LIKE \"%{character}%\"\nKeeps rows where the value has/doesn’t have at least a partial string match to the provided character (e.g., “mar” in “march”). This is case insensitive!\n\n\nLIKE / NOT LIKE\nWHERE {column} LIKE \"{character}_\"\nKeeps rows where the value matches the string plus one character. Excludes an exact string match without that additional character. This is case insensitive!\n\n\nIS NULL / IS NOT NULL\nWHERE {column} IS NULL\nKeep rows where the specified column is/is not NA\n\n\n\n\n\n\nAliasing Data\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nAS\nFROM {table} AS {alias}\nCreate an alias of the specified table. Aliases can be used to increase clarity of tables. Subsequent code can then use the alias instead of the original/actual table name. This also works for SELECT\n\n\n\n\n\n\nJoining Data\nAll JOIN functions require ON as well. Note also that ON assumes the left column name(s) corresponds to the left table and vice versa but you can also specify the second table’s key explicitly with a period separating the table from its key (e.g., {table B}.{table B key}).\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nINNER JOIN\nFROM {table A} INNER JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in both tables’ key columns. Returns all columns from both tables where the relevant match is found. Note also that JOIN is equivalent to INNER JOIN but the longer form is retained here for the sake of precision\n\n\nLEFT JOIN\nFROM {table A} LEFT JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in table A’s key column. Returns all columns from both tables where the relevant match is found\n\n\nRIGHT JOIN\nFROM {table A} RIGHT JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in table B’s key column. Returns all columns from both tables where the relevant match is found\n\n\nFULL JOIN\nFROM {table A} FULL JOIN {table B} ON {table A key} = {table B key}\nReturns only rows where a given value is found in either tables’ key column. Returns all columns from both tables where the relevant match is found\n\n\n\n\n\n\n\nORDER BY Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nASC / DESC\nORDER BY {column} ASC\nOrder the rows in ascending/descending order of the provided column\n\n\n\n\n\n\nOFFSET Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nLIMIT\nOFFSET {number of rows} LIMIT {row number}\nSpecify from which row the offset rows should begin\n\n\n\n\n\n\nGROUP BY Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nHAVING\nHAVING {group condition}\nSame as WHERE but only works if you first use GROUP BY. If not using GROUP BY, use WHERE instead\n\n\n\n\n\n\nCREATE TABLE Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nIF NOT EXISTS\nCREATE TABLE IF NOT EXISTS {new table} ...\nAvoids the error that SQL will return if you try to make a new table with the same name as an existing one.\n\n\nBOOLEAN / INTEGER / FLOAT / DOUBLE / REAL\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of number data (boolean is 0-1, others are self-explanatory)\n\n\nCHARACTER / VARCHAR / TEXT\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of text data\n\n\nDATE / DATETIME\nCREATE TABLE {new table} ({column} {DataType}, ...)\nAllowed types of date data. Note that there are similar formatting issues here that you may experience with this type of data in other programming languages\n\n\nPRIMARY KEY / AUTOINCREMENT / UNIQUE / NOT NULL\nCREATE TABLE {new table} ({column} {DataType} {TableConstraint}, ...)\nConstraints that can be placed on a new column. The “primary key” is the row that uniquely identifies each row and ties it to some other relational table.\n\n\nPRIMARY KEY\nCREATE TABLE {new table} ({column} {DataType} PRIMARY KEY, ...)\nConstraints that can be placed on a new column. The “primary key” is the column that uniquely identifies each row and ties it to some other relational table\n\n\nAUTOINCREMENT\nCREATE TABLE {new table} ({column} {DataType} AUTOINCREMENT, ...)\nConstraints that can be placed on a new column. Only applies to integers. Only supported by some databases\n\n\nUNIQUE\nCREATE TABLE {new table} ({column} {DataType} UNIQUE, ...)\nConstraints that can be placed on a new column. Doesn’t allow repeated entries when inserting rows into this table. Differs from the “primary key” because it doesn’t necessarily have to be able to identify a specific row\n\n\nNOT NULL\nCREATE TABLE {new table} ({column} {DataType} NOT NULL, ...)\nConstraints that can be placed on a new column. Self-explanatory\n\n\nCHECK\nCREATE TABLE {new table} ({column} {DataType} CHECK({expression}), ...)\nAllows for checking of whether values to be inserted match some user-specified expression. Good for QA of new data\n\n\nFOREIGN KEY\nCREATE TABLE {new table} ({column} {DataType} FOREIGN KEY, ...)\nGuarantees that each value in this column is found in a column in another table\n\n\n\n\n\n\nALTER TABLE Subordinates\n\n\n\n\n\n\n\n\nFunction\nSyntax\nExplanation\n\n\n\n\nADD\nALTER TABLE {table} ADD {column} {DataType} {TableConstraint} DEFAULT {default value}\nSimilar syntax to CREATE TABLE. Features that were optional for that function are still optional here\n\n\nDROP\nALTER TABLE {table} DROP {column}\nSimpler than some alternatives because you just have to name the function to be deleted\n\n\nRENAME\nALTER TABLE {table} RENAME {column} AS {column}\nMore permanent than the alias conferred by AS when used with SELECT",
+    "crumbs": [
+      "Data Science",
+      "SQL"
+    ]
+  },
+  {
+    "objectID": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d646f776e2d776964652d73686f7274203e7d7d-sql-order-of-operations",
+    "href": "content/sql.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d646f776e2d776964652d73686f7274203e7d7d-sql-order-of-operations",
+    "title": "Structured Query Language Tutorials",
+    "section": " SQL Order of Operations",
+    "text": "SQL Order of Operations\nThe general order of operations for a SQL query is as follows:\n\nFROM / JOIN\nWHERE & subordinates\nGROUP BY\nHAVING & subordinates\nSELECT & subordinates\nORDER BY & subordinates\nOFFSET & subordinates",
+    "crumbs": [
+      "Data Science",
+      "SQL"
     ]
   },
   {
