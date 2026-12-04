@@ -7,3 +7,11 @@ This repository hosts any tutorials or mini-workshops that are not big enough to
 ## {{< fa compass >}} Navigating the Website
 
 Check out the section headers in the sidebar on the left side of this website. More specific themes for tutorials are listed beneath each so feel free to follow your curiosity as you browse.
+
+## Acronym Bank
+
+It is sometimes useful to use acronyms and--for the sake of brevity--exclude their definitions. See below for an 'acronym bank' where I'll try to centralize those definitions.
+
+- IDE = <u>I</u>ntegrated <u>D</u>evelopment <u>E</u>nvironment
+- PAT = <u>P</u>ersonal <u>A</u>ccess <u>T</u>oken
+- CLI = <u>C</u>ommand <u>L</u>ine <u>I</u>nterface

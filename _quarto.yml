@@ -28,10 +28,14 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
+      - section: "Version Control"
+        contents:
+          - text: "Git CLI Snippets"
+            href: content/git-cli.qmd
+          - text: "Conventional Commits"
+            href: content/conv-commits.qmd
       - section: "Data Science"
         contents:
-          - text: "Version Control"
-            href: content/version-control.qmd
           - text: "R Code"
             href: content/r-code.qmd
           - text: "Visualization"
@@ -44,10 +48,6 @@ website:
         contents: 
           - text: "Facilitation"
             href: content/facilitation.qmd
-      - section: "Other"
-        contents: 
-          - text: "Artificial Intelligence"
-            href: content/ai.qmd
   page-footer: 
     center: "Copyright &copy; 2026, Nick J Lyon"
     background: secondary
